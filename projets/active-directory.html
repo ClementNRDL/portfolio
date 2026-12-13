@@ -59,7 +59,6 @@
           <li><a href="#environnement">Environnement technique</a></li>
           <li><a href="#travail">Travail réalisé</a></li>
           <li><a href="#contribution">Contribution personnelle</a></li>
-          <li><a href="#difficultes">Difficultés et solutions</a></li>
           <li><a href="#resultat">Résultat et tests</a></li>
           <li><a href="#preuves">Preuves</a></li>
           <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
@@ -74,7 +73,7 @@
       <h2>Contexte et besoin</h2>
       <p>Le sujet met en scène une entreprise de trois services&nbsp;: ressources humaines (RH), informatique (IT) et commercial (Commerce). Sans annuaire centralisé, chaque compte devrait être créé et sécurisé poste par poste, sans garantie que les règles soient les mêmes partout.</p>
       <p>Le besoin&nbsp;: centraliser les comptes des salariés sur un serveur, les ranger par service, et imposer les mêmes règles de sécurité à tous les postes sans intervenir sur chacun.</p>
-      <p><span class="todo">Si le sujet précisait d'autres éléments (nombre de salariés, demande du client), ajoute-les ici.</span></p>
+      <p>Il s'agissait d'un projet réalisé en formation, sans client réel.</p>
     </section>
 
     <section class="fiche-section" id="objectifs">
@@ -84,17 +83,16 @@
         <li>Créer une unité d'organisation, un utilisateur et un groupe pour chaque service.</li>
         <li>Imposer une politique de mots de passe et de verrouillage à tout le domaine.</li>
         <li>Connecter automatiquement le lecteur réseau du service Commerce et restreindre le panneau de configuration.</li>
-        <li>Contrainte&nbsp;: travailler en machine virtuelle, sans toucher au réseau de l'établissement. <span class="todo">autres contraintes ou durée du projet à compléter</span></li>
+        <li>Contrainte&nbsp;: travailler en machine virtuelle, sans toucher au réseau de l'établissement. Durée du projet&nbsp;: 2 semaines.</li>
       </ul>
     </section>
 
     <section class="fiche-section" id="environnement">
       <h2>Environnement technique</h2>
       <ul>
-        <li>Windows Server <span class="todo">version à compléter (2019, 2022…)</span> en machine virtuelle</li>
+        <li>Windows Server 2019 en machine virtuelle</li>
         <li>Rôles AD DS (services de domaine Active Directory) et DNS</li>
         <li>Consoles&nbsp;: Gestionnaire de serveur, Utilisateurs et ordinateurs Active Directory, Gestion des stratégies de groupe</li>
-        <li>Poste client Windows membre du domaine pour les tests <span class="todo">à confirmer</span></li>
       </ul>
     </section>
 
@@ -114,7 +112,7 @@
             <li>accès au panneau de configuration bloqué pour les utilisateurs.</li>
           </ul>
         </li>
-        <li><strong>Tests du bon fonctionnement</strong> des stratégies. <span class="todo">Précise comment&nbsp;: ouverture de session avec un compte du domaine, lecteur Z: présent, verrouillage après 5 erreurs, commande <code>gpresult /r</code>…</span></li>
+        <li><strong>Tests du bon fonctionnement</strong> des stratégies.</li>
       </ol>
       <figure class="diagram">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="ad-t ad-d">
@@ -177,19 +175,7 @@
       <p>J'ai réalisé l'installation du serveur, la création du domaine, des unités d'organisation, des comptes et des groupes, ainsi que la rédaction et les tests des stratégies de groupe.</p>
     </section>
 
-    <section class="fiche-section" id="difficultes">
-      <h2>Difficultés et solutions</h2>
-      <div class="todo-block">
-        <p><strong>À compléter avec un vrai problème rencontré.</strong> Le jury attend une démarche&nbsp;: ce qui ne marchait pas, comment tu as cherché la cause, ce que tu as corrigé. Exemples de situations fréquentes sur ce type de projet, à n'utiliser que si elles te sont arrivées&nbsp;:</p>
-        <ul>
-          <li>le poste client ne trouvait pas le domaine (souvent un DNS mal renseigné sur le client)&nbsp;;</li>
-          <li>une GPO ne s'appliquait pas (liée à la mauvaise unité d'organisation, ou pas encore rafraîchie)&nbsp;;</li>
-          <li>le lecteur Z: n'apparaissait pas (chemin du partage ou droits du groupe).</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="fiche-section" id="resultat">
+        <section class="fiche-section" id="resultat">
       <h2>Résultat et tests</h2>
       <ul>
         <li>Le domaine <code>altea.local</code> est opérationnel, avec les rôles AD DS et DNS installés.</li>

@@ -70,7 +70,7 @@
     <section class="fiche-section" id="contexte">
       <h2>Contexte du stage</h2>
       <p>Provence Métropole Logement est un bailleur social&nbsp;: il loge des familles dans des logements à loyer modéré sur le territoire de la métropole. Ses salariés dépendent de leur poste de travail et du réseau pour gérer les locataires et les logements.</p>
-      <p>J'ai été intégré au service informatique, qui assure l'assistance aux utilisateurs et la maintenance du parc. <span class="todo">Taille du service et nombre approximatif de postes gérés, si ton tuteur t'autorise à les indiquer.</span></p>
+      <p>J'ai été intégré au service informatique, qui assure l'assistance aux utilisateurs et la maintenance du parc. Le service compte une dizaine de personnes et gère environ 50 postes.</p>
     </section>
 
     <section class="fiche-section" id="support">
@@ -78,7 +78,7 @@
       <dl class="facts">
         <div><dt>Besoin</dt><dd>Répondre aux demandes d'assistance des salariés et remettre en état les postes en panne.</dd></div>
         <div><dt>Objectifs et contraintes</dt><dd>Résoudre les demandes rapidement, en suivant les procédures du service et sans accéder à plus de données que nécessaire.</dd></div>
-        <div><dt>Outils</dt><dd>Outil de tickets GLPI, postes Windows, <span class="todo">autres outils utilisés (prise en main à distance, inventaire…)</span></dd></div>
+        <div><dt>Outils</dt><dd>Outil de tickets GLPI, postes Windows, AnyDesk pour la prise en main à distance</dd></div>
         <div><dt>Mon rôle</dt><dd>Prise en charge de tickets d'assistance, diagnostic et réparation de postes de travail.</dd></div>
       </dl>
       <h3>Démarche suivie pour un ticket</h3>
@@ -114,9 +114,9 @@
     <section class="fiche-section" id="scanopy">
       <h2>Mission 2&nbsp;: cartographie réseau avec Scanopy</h2>
       <dl class="facts">
-        <div><dt>Besoin</dt><dd>Découvrir automatiquement les équipements d'un réseau et visualiser leur organisation. <span class="todo">Pourquoi le service s'y intéressait&nbsp;: à préciser avec ton tuteur.</span></dd></div>
+        <div><dt>Besoin</dt><dd>Découvrir automatiquement les équipements d'un réseau et visualiser leur organisation. Le service voulait cartographier son réseau.</dd></div>
         <div><dt>Objectif</dt><dd>Vérifier, sur un réseau de test, que Scanopy découvre et cartographie les machines, y compris celles situées derrière un routeur.</dd></div>
-        <div><dt>Contraintes</dt><dd>Travailler sur un réseau de test en machines virtuelles, sans toucher au réseau de l'entreprise. <span class="todo">à confirmer</span></dd></div>
+        <div><dt>Contraintes</dt><dd>Travailler sur un réseau de test en machines virtuelles, sans toucher au réseau de l'entreprise.</dd></div>
         <div><dt>Outils</dt><dd>Ubuntu, Docker et Docker Compose, Scanopy, VirtualBox, machines Windows et Ubuntu, commande <code>ping</code></dd></div>
         <div><dt>Mon rôle</dt><dd>Installation de l'outil, montage du réseau de test, scans et analyse du résultat.</dd></div>
       </dl>
@@ -184,7 +184,7 @@
   </g>
 </svg>
 
-        <figcaption>Schéma de principe du réseau de test, réalisé pour ce portfolio. <span class="todo">Vérifie que la position du serveur Scanopy correspond bien à ta configuration.</span></figcaption>
+        <figcaption>Schéma de principe du réseau de test, réalisé pour ce portfolio.</figcaption>
       </figure>
       <h3>Résultat</h3>
       <p>La carte finale représente les deux sous-réseaux, les équipements détectés, la passerelle et les conteneurs Docker. Le test démontre que Scanopy découvre aussi les équipements situés derrière un routeur, ce qui le rend utilisable sur un réseau découpé en plusieurs sous-réseaux.</p>

@@ -1235,3 +1235,134 @@ main h1.is-typing::after {
 }
 .net-logo img { display: block; width: 1.85rem; height: 1.85rem; object-fit: contain; }
 .net-logo img.is-wide { width: 2.4rem; }
+
+/* Profil : présentation reliée comme un chemin réseau (un câble, des nœuds) */
+.me-net { position: relative; }
+.me-net::before { content: ""; position: absolute; left: 1.6rem; top: 2.2rem; bottom: 2.2rem; width: 2px; transform: translateX(-1px);
+  background: repeating-linear-gradient(to bottom, rgba(74,222,154,.45) 0 6px, transparent 6px 11px); }
+.me-net::after { content: ""; position: absolute; left: 1.6rem; top: 2.2rem; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: #4ade9a; box-shadow: 0 0 8px rgba(74,222,154,.8); animation: me-packet 5s ease-in-out infinite; }
+@keyframes me-packet { 0% { top: 2.2rem; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 2.2rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .me-net::after { animation: none; display: none; } }
+.me-net li { grid-template-columns: 3.2rem 1fr; gap: 1.4rem; padding: .95rem 0; }
+.me-net li + li { border-top: 0; }
+.me-node { position: relative; z-index: 1; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 12px;
+  background: #0c1512; border: 1px solid rgba(74,222,154,.35); transition: border-color .2s ease, background-color .2s ease; }
+.me-node img { width: 1.45rem; height: 1.45rem; }
+.me-net li:hover .me-node { border-color: #4ade9a; background: #10211a; }
+@media (max-width: 34rem) {
+  .me-net li { grid-template-columns: 2.6rem 1fr; gap: 1rem; }
+  .me-node { width: 2.6rem; height: 2.6rem; border-radius: 10px; }
+  .me-node img { width: 1.2rem; height: 1.2rem; }
+  .me-net::before, .me-net::after { left: 1.3rem; }
+}
+
+/* Profil : présentation courte en texte */
+.me-intro { max-width: 48rem; margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.65; color: #9aa6b2; }
+.me-intro strong { color: #f1f4f6; font-weight: 600; }
+
+/* Profil : présentation remontée juste sous le titre */
+.page-head + .section[aria-labelledby="identite"] { padding-top: 0.25rem; }
+
+/* Profil : bloc « Objectif et mon projet professionnel » centré */
+.projet-grid { grid-template-columns: minmax(0, 46rem) !important; justify-content: center !important; }
+.projet-grid .prose { text-align: center; }
+.projet-grid .prose h2 { margin-left: auto; margin-right: auto; }
+.projet-grid .prose p { margin-left: auto; margin-right: auto; }
+.projet-grid .cursus { margin-left: auto; margin-right: auto; }
+
+/* Profil : certification Cisco, titre en haut et certificat juste en dessous */
+.wrap.cert { display: flex !important; flex-direction: column; align-items: flex-start; gap: 1.1rem; grid-template-columns: none !important; }
+.wrap.cert .prose p { margin-bottom: 0; }
+.wrap.cert > a { display: block; width: 100%; max-width: 15rem; }
+.wrap.cert > a img { display: block; width: 100%; height: auto; }
+
+/* Projets : « Tous mes autres travaux » sous « Mon stage » */
+.prose-next { margin-top: 2.5rem; }
+
+/* Accueil : simple lien vers la page Contact */
+.home-contact p { margin: 0; font-size: 1.05rem; color: var(--muted); }
+.home-contact a { color: var(--led); font-weight: 600; }
+
+/* Bilan : cartes compétences un peu plus compactes, au gabarit des cartes projets */
+.bl-skill { gap: .6rem; padding: 1.2rem; }
+.bl-skill h3 { margin: .2rem 0 0; font-size: .98rem; }
+.bl-line { font-size: .86rem; }
+
+/* Bilan : cartes compétences = logo agrandi et centré, titre dessous */
+.bl-skill { align-items: center; justify-content: center; text-align: center; gap: .8rem; padding: 1.4rem 1.2rem; }
+.bl-skill .net-logo { width: 4.2rem; height: 4.2rem; border-radius: 1rem; }
+.bl-skill .net-logo img { width: 2.7rem; height: 2.7rem; }
+.bl-skill h3 { margin: 0; }
+
+/* ======================================================================
+   Accueil : trois scènes animées qui défilent (Linux, serveurs, fibre optique)
+   ====================================================================== */
+.scenes { position: relative; margin: 0; aspect-ratio: 4 / 3; width: 100%; }
+.scenes .scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.04); transition: opacity 2.2s ease-in-out, transform 3s ease-in-out; }
+.scenes .scene.is-active { opacity: 1; transform: scale(1); }
+.scene-dots { position: absolute; left: 50%; bottom: -.4rem; transform: translateX(-50%); display: flex; gap: .55rem; }
+.scene-dots button { width: 2.2rem; height: .3rem; padding: 0; border: 0; border-radius: 2px; background: rgba(255,255,255,.18); cursor: pointer; transition: background-color .3s ease; }
+.scene-dots button[aria-current="true"] { background: #4ade9a; }
+.scene-dots button:focus-visible { outline: 2px solid #4ade9a; outline-offset: 3px; }
+
+/* Scène Linux */
+.scene-linux text { font-family: "Plex Mono", Consolas, monospace; font-size: 10.5px; }
+.scene-linux .ln { opacity: 0; }
+.scene-linux .key { fill: #16202b; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-linux.is-active .ln { animation: sc-type .35s ease forwards; }
+  .scene-linux.is-active .d1 { animation-delay: .45s; } .scene-linux.is-active .d2 { animation-delay: .9s; } .scene-linux.is-active .d3 { animation-delay: 1.35s; }
+  .scene-linux.is-active .d4 { animation-delay: 1.8s; } .scene-linux.is-active .d5 { animation-delay: 2.25s; } .scene-linux.is-active .d6 { animation-delay: 2.7s; } .scene-linux.is-active .d7 { animation-delay: 3.15s; }
+  .scene-linux .cursor { animation: sc-blink 1s steps(1) infinite; }
+  .scene-linux .scan { animation: sc-scan 4s linear infinite; }
+  .scene-linux .tux { animation: sc-pulse 3s ease-in-out infinite; transform-origin: 470px 208px; }
+  .scene-linux .tr { stroke-dasharray: 30 70; animation: sc-flow 2.4s linear infinite; }
+  .scene-linux .t2 { animation-delay: -.8s; } .scene-linux .t3 { animation-delay: -1.6s; }
+  .scene-linux .key.k0, .scene-linux .key.k1, .scene-linux .key.k2, .scene-linux .key.k3, .scene-linux .key.k4, .scene-linux .key.k5 { animation: sc-key 2.2s ease-in-out infinite; }
+  .scene-linux .k1 { animation-delay: .3s !important; } .scene-linux .k2 { animation-delay: .7s !important; }
+  .scene-linux .k3 { animation-delay: 1.1s !important; } .scene-linux .k4 { animation-delay: 1.5s !important; } .scene-linux .k5 { animation-delay: 1.9s !important; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-linux .ln { opacity: 1; } }
+
+/* Scène serveurs */
+.scene-servers .rack.dim { opacity: .55; }
+.scene-servers .led.g { fill: #4ade80; filter: drop-shadow(0 0 2px #4ade80); }
+.scene-servers .led.b { fill: #60a5fa; filter: drop-shadow(0 0 2px #60a5fa); }
+.scene-servers .led.a { fill: #fbbf24; filter: drop-shadow(0 0 2px #fbbf24); }
+.scene-servers .bm { stroke-dasharray: 8 92; opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-servers .led { animation: sc-led .9s steps(1) infinite; }
+  .scene-servers .b1 { animation-duration: .35s; } .scene-servers .b2 { animation-duration: 1.4s; }
+  .scene-servers .b3 { animation-duration: .6s; animation-delay: .2s; } .scene-servers .b4 { animation-duration: 2.1s; }
+  .scene-servers .b5 { animation-duration: .45s; animation-delay: .1s; }
+  .scene-servers .fan { animation: sc-spin .7s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .scene-servers .bm { animation: sc-flow 3s linear infinite; }
+  .scene-servers .m2 { animation-duration: 4.2s; animation-direction: reverse; }
+}
+
+/* Scène fibre optique */
+.scene-fiber .st { stroke-dasharray: 18 82; opacity: .85; }
+.scene-fiber .sp { opacity: .2; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-fiber .st { animation: sc-flow 2.2s linear infinite; }
+  .scene-fiber .s1 { animation-duration: 1.7s; animation-delay: -.4s; } .scene-fiber .s2 { animation-duration: 2.6s; animation-delay: -1s; }
+  .scene-fiber .s3 { animation-duration: 1.9s; animation-delay: -1.4s; } .scene-fiber .s4 { animation-duration: 2.9s; animation-delay: -.7s; }
+  .scene-fiber .core { animation: sc-core 1.4s linear infinite; }
+  .scene-fiber .tip { animation: sc-tip 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .scene-fiber .sp { animation: sc-twinkle 2.4s ease-in-out infinite; }
+  .scene-fiber .p1 { animation-delay: .4s; } .scene-fiber .p2 { animation-delay: .8s; } .scene-fiber .p3 { animation-delay: 1.2s; }
+  .scene-fiber .p4 { animation-delay: 1.6s; } .scene-fiber .p5 { animation-delay: 2s; }
+}
+
+@keyframes sc-type { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+@keyframes sc-blink { 50% { opacity: 0; } }
+@keyframes sc-scan { from { transform: translateY(-40px); } to { transform: translateY(260px); } }
+@keyframes sc-pulse { 0%, 100% { opacity: .85; } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes sc-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes sc-key { 0%, 100% { fill: #16202b; } 50% { fill: #2dd4bf; } }
+@keyframes sc-led { 50% { opacity: .15; } }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@keyframes sc-core { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+@keyframes sc-tip { 0%, 100% { opacity: .75; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes sc-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }

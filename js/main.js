@@ -342,3 +342,26 @@ document.addEventListener("DOMContentLoaded", function () {
   }, { threshold: 0.25 });
   io.observe(line);
 });
+
+// Accueil : trois scènes animées (Linux, serveurs, fibre optique) qui défilent toutes les 5 secondes.
+// Les traits sous l'illustration permettent de choisir une scène.
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector(".scenes");
+  if (!box) return;
+  var scenes = box.querySelectorAll(".scene");
+  var dots = box.querySelectorAll(".scene-dots button");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var i = 0, timer = null;
+  function show(n) {
+    i = (n + scenes.length) % scenes.length;
+    for (var k = 0; k < scenes.length; k++) {
+      scenes[k].classList.toggle("is-active", k === i);
+      if (dots[k]) dots[k].setAttribute("aria-current", k === i ? "true" : "false");
+    }
+  }
+  function loop() { clearInterval(timer); if (!still) timer = setInterval(function () { show(i + 1); }, 7000); }
+  for (var k = 0; k < dots.length; k++) {
+    (function (n) { dots[n].addEventListener("click", function () { show(n); loop(); }); })(k);
+  }
+  show(0); loop();
+});

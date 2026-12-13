@@ -344,6 +344,7 @@
     .fd-shot img { display: block; width: 100%; border-radius: 10px; border: 1px solid #334155; }
     .fd-shot figcaption { margin-top: .6rem; font-size: .86rem; color: #94a3b8; }
     .fd-shot figcaption strong { color: #f1f5f9; }
+    .fd-shot-small img { max-width: 18rem; }
     .fd-todo { display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-height: 8rem; padding: 1rem 1.1rem; border: 2px dashed #f2b84b; border-radius: 10px; background: rgba(242,184,75,.06); color: #fcd9a0; font-size: .86rem; }
     .fd-todo strong { color: #f2b84b; }
     @media (max-width: 40rem) { .fd-steps, .fd-folders { grid-template-columns: 1fr; } .fd-scroll { padding: 1.25rem; } }
@@ -383,7 +384,7 @@
 
   <!-- Bouton séparé -->
   <a href="index.html" class="nav-link text-emerald-300 hover:text-emerald-200">
-    Retour à l'accueil
+    Retour au portfolio
   </a>
 
 </nav>
@@ -781,7 +782,7 @@
       </h2>
 
       <p class="text-xs sm:text-sm text-slate-400 mt-1">
-        Actualités de novembre et décembre 2026 sur l'IoT et la cybersécurité
+        Actualités de décembre 2026 sur l'IoT et la cybersécurité
       </p>
     </div>
 
@@ -800,6 +801,36 @@
 
     <!-- ARTICLE 1 -->
     <article class="panel-soft card-hover px-5 py-4 vl-art">
+      <h3 class="text-lg font-semibold text-emerald-300 mb-1">
+        Failles critiques dans un module MQTT pour systèmes industriels
+      </h3>
+
+      <p class="text-xs text-slate-400 mb-2">
+        10/12/2026 · Source :
+        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01"
+           target="_blank" rel="noopener noreferrer"
+           class="text-sky-300 underline">CISA</a>
+      </p>
+      <p class="vl-res">Deux failles notées 9,8 sur 10 dans des modules MQTT pour Ignition&nbsp;: un compte administrateur sans mot de passe et un mot de passe identique sur toutes les installations.</p>
+      <p class="vl-take"><strong>Pour le SISR&nbsp;:</strong> mettre à jour les modules et garder ces équipements hors d'Internet, derrière un pare-feu.<br><strong>Mon avis&nbsp;:</strong> étonnant en 2026&nbsp;: il faut toujours vérifier les comptes par défaut d'un logiciel avant de le mettre en service.</p>
+    </article>
+
+<article class="panel-soft card-hover px-5 py-4 vl-art">
+      <h3 class="text-lg font-semibold text-emerald-300 mb-1">
+        RCtea, un nouveau botnet qui détourne routeurs et caméras
+      </h3>
+
+      <p class="text-xs text-slate-400 mb-2">
+        09/12/2026 · Source :
+        <a href="https://gbhackers.com/rctea-botnet-threat/"
+           target="_blank" rel="noopener noreferrer"
+           class="text-sky-300 underline">GBHackers</a>
+      </p>
+      <p class="vl-res">Ce botnet se propage par Telnet en testant une liste de mots de passe faibles, puis utilise les appareils infectés pour des attaques DDoS.</p>
+      <p class="vl-take"><strong>Pour le SISR&nbsp;:</strong> désactiver Telnet et remplacer les mots de passe par défaut par des mots de passe longs et uniques.<br><strong>Mon avis&nbsp;:</strong> même méthode que Mirai il y a dix ans&nbsp;: des mesures simples suffiraient à le bloquer.</p>
+    </article>
+
+<article class="panel-soft card-hover px-5 py-4 vl-art">
       <h3 class="text-lg font-semibold text-emerald-300 mb-1">
         Les attaques contre les équipements IoT industriels progressent
       </h3>
@@ -863,36 +894,8 @@
     </article>
 
     <!-- ARTICLE 5 -->
-    <article class="panel-soft card-hover px-5 py-4 vl-art">
-      <h3 class="text-lg font-semibold text-emerald-300 mb-1">
-        Milesight développe des solutions IoT pour piloter le chauffage des bâtiments
-      </h3>
-
-      <p class="text-xs text-slate-400 mb-2">
-        30/11/2026 · Source :
-        <a href="https://iot-now.com/2026/11/30/159570-milesight-hvac-control-solutions-european-building-retrofits/"
-           target="_blank" rel="noopener noreferrer"
-           class="text-sky-300 underline">IoT Now</a>
-      </p>
-      <p class="vl-res">Milesight propose des capteurs connectés pour piloter le chauffage des bâtiments existants.</p>
-      <p class="vl-take"><strong>Pour le SISR&nbsp;:</strong> chaque capteur doit être intégré et protégé sur le réseau.<br><strong>Mon avis&nbsp;:</strong> utile pour économiser l'énergie, mais chaque capteur est une porte d'entrée de plus.</p>
-    </article>
 
     <!-- ARTICLE 6 -->
-<article class="panel-soft card-hover px-5 py-4 vl-art">
-  <h3 class="text-lg font-semibold text-emerald-300 mb-1">
-    La 5G privée se développe dans l’industrie
-  </h3>
-
-  <p class="text-xs text-slate-400 mb-2">
-    30/11/2026 · Source :
-    <a href="https://iot-now.com/2026/11/30/159567-private-5g-startups-challenge-incumbents-deployments-near-10000-sns-telecom/"
-       target="_blank" rel="noopener noreferrer"
-       class="text-sky-300 underline">IoT Now</a>
-  </p>
-      <p class="vl-res">Les réseaux privés 4G et 5G dépassent 9&nbsp;600 projets dans le monde, surtout dans l'industrie.</p>
-      <p class="vl-take"><strong>Pour le SISR&nbsp;:</strong> un nouveau type de réseau à configurer et sécuriser.<br><strong>Mon avis&nbsp;:</strong> c'est l'article qui me concerne le plus, car il rejoint mon projet de LP Réseaux sans fil.</p>
-</article>
 
 </section>
 
@@ -1063,12 +1066,12 @@
           <img src="feedly.png" alt="Recherche de flux sur le thème #iot dans Feedly, avec un bouton Follow pour s'abonner à chaque site" loading="lazy">
           <figcaption><strong>1. Trouver des flux.</strong> Je recherche le thème <em>#iot</em> en français. Feedly propose des sites avec leur nombre d'abonnés et d'articles par semaine&nbsp;: je ne m'abonne qu'aux sites spécialisés et fiables, pas aux sites de culture geek comme celui-ci.</figcaption>
         </figure>
-        <figure class="fd-shot">
-          <div class="fd-todo"><strong>À ajouter&nbsp;: capture de tes dossiers</strong>La colonne de gauche de Feedly ouverte, avec les dossiers Security et IoT et les 3 flux dedans.</div>
+        <figure class="fd-shot fd-shot-small">
+          <img src="img/veille/feedly-flux.webp" alt="Colonne Feeds de Feedly : dossier IoT avec IoT Now, dossier Security avec The Hacker News et ZDNET" width="300" height="227" loading="lazy">
           <figcaption><strong>2. Mes flux classés.</strong> Mes trois flux sont rangés dans deux dossiers par thème&nbsp;: je lis d'abord la sécurité, puis l'IoT.</figcaption>
         </figure>
         <figure class="fd-shot">
-          <div class="fd-todo"><strong>À ajouter&nbsp;: capture des articles reçus</strong>La liste des derniers articles d'un dossier, avec leurs titres et leurs dates.</div>
+          <img src="img/veille/feedly-articles.webp" alt="Liste des derniers articles reçus dans le dossier IoT de Feedly, avec titre, source IoT Now et ancienneté" width="630" height="635" loading="lazy">
           <figcaption><strong>3. Les articles reçus.</strong> Chaque nouvel article arrive automatiquement. C'est dans cette liste que j'ai choisi les articles analysés sur cette page.</figcaption>
         </figure>
       </section>
