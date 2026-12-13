@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Serveur DNS avec BIND9 | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : serveur DNS BIND9 sous Ubuntu avec zone directe, zone inverse, délégation d'une sous-zone vers un second serveur et site web Apache joint par son nom de domaine.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Serveur DNS</p>
+  <h1>Serveur DNS avec BIND9</h1>
+  <p class="lede">Créer son propre domaine sur un réseau de test&nbsp;: traduire des noms en adresses IP et l'inverse, confier une sous-zone à un deuxième serveur, puis ouvrir un site web par son nom dans Firefox.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>TP «&nbsp;Mettre en place un serveur DNS&nbsp;», octobre 2026</dd></div>
+    <div><dt>Type</dt><dd>TP de 2e année, option SISR</dd></div>
+    <div><dt>Environnement</dt><dd>VirtualBox, Ubuntu, BIND9, dnsutils (dig), Netplan, Apache</dd></div>
+    <div><dt>Compte rendu</dt><dd><a href="../docs/systemes-reseaux/serveur-dns-bind9.pdf">Compte rendu complet (PDF, 31 pages)</a></dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Les utilisateurs retiennent des noms (<code>www.exemple.fr</code>), les machines communiquent avec des adresses IP. Le DNS (<em>Domain Name System</em>) fait le lien entre les deux. En entreprise, un serveur DNS interne permet de joindre les serveurs par leur nom, et c'est aussi lui qui fait fonctionner un domaine Active Directory.</p>
+      <p>Le besoin du TP&nbsp;: mettre en place un serveur DNS complet sous Linux, pour comprendre ce qui se passe derrière une simple adresse tapée dans un navigateur.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Installer BIND9 et créer le domaine <code>testdns.test</code> avec une zone directe (nom vers adresse IP).</li>
+        <li>Ajouter une zone inverse (adresse IP vers nom).</li>
+        <li>Faire utiliser ce serveur par une autre machine du réseau.</li>
+        <li>Créer une sous-zone <code>client.testdns.test</code> gérée par un deuxième serveur DNS, et la déléguer depuis le premier.</li>
+        <li>Héberger une page web sur le deuxième serveur et l'ouvrir par son nom.</li>
+        <li>Contrainte&nbsp;: les serveurs DNS doivent avoir une adresse IP fixe, choisie en dehors de la plage DHCP de VirtualBox.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>VirtualBox, réseau privé hôte (Host-Only) <code>192.168.56.0/24</code> en plus du NAT</li>
+        <li>Serveur DNS principal Ubuntu <code>ns1.testdns.test</code> en <code>192.168.56.10</code></li>
+        <li>Second serveur Ubuntu <code>ns2.client.testdns.test</code> en <code>192.168.56.102</code>, qui héberge aussi Apache</li>
+        <li>BIND9, <code>named-checkconf</code>, <code>named-checkzone</code>, <code>dig</code>, Netplan et <code>nmcli</code> pour les adresses fixes, Firefox</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Installation.</strong> Mise à jour d'Ubuntu, installation de <code>bind9</code> et <code>dnsutils</code>, vérification du service.</li>
+        <li><strong>Réseau.</strong> Ajout d'une carte Host-Only, vérification de la plage DHCP de VirtualBox, puis adresse fixe <code>192.168.56.10</code> pour le serveur.</li>
+        <li><strong>Zone directe.</strong> Déclaration de la zone <code>testdns.test</code> dans <code>/etc/bind/named.conf.local</code> (type <code>master</code>), puis fichier de zone avec l'enregistrement SOA, le serveur de noms <code>ns1</code> et les noms <code>www</code> et <code>ftp</code>.</li>
+        <li><strong>Vérification et tests.</strong> Contrôle de la syntaxe avec <code>named-checkconf</code> et <code>named-checkzone</code>, redémarrage de BIND9, puis requêtes <code>dig</code>.</li>
+        <li><strong>Zone inverse.</strong> Zone <code>56.168.192.in-addr.arpa</code> avec un enregistrement PTR qui associe <code>192.168.56.10</code> à <code>ns1.testdns.test</code>.</li>
+        <li><strong>Client.</strong> Une deuxième machine est configurée pour utiliser <code>192.168.56.10</code> comme serveur DNS, à la place du DNS automatique.</li>
+        <li><strong>Délégation.</strong> Sur le second serveur&nbsp;: BIND9, adresse fixe <code>192.168.56.102</code>, zone <code>client.testdns.test</code>. Sur le serveur principal&nbsp;: enregistrements NS et A qui délèguent cette sous-zone au second serveur.</li>
+        <li><strong>Site web.</strong> Installation d'Apache sur le second serveur, page d'accueil personnalisée, puis ouverture de <code>http://www.client.testdns.test</code> dans Firefox.</li>
+      </ol>
+      <pre class="cmd"><code>; délégation de la sous-zone, dans le fichier de zone principal
+client        IN NS   ns2.client.testdns.test.
+ns2.client    IN A    192.168.56.102</code></pre>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>Le compte rendu est à mon nom&nbsp;: j'ai installé et configuré les deux serveurs DNS, le client et le serveur web, réalisé les tests et rédigé la documentation.</p>
+      <div class="todo-block small"><strong>À vérifier&nbsp;:</strong> si le TP a été fait en binôme, indique avec qui et qui a fait quoi.</div>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="issue">
+        <h3>Choisir une adresse fixe qui n'entre pas en conflit</h3>
+        <dl>
+          <dt>Problème</dt><dd>Sur le réseau Host-Only, VirtualBox distribue lui-même des adresses par DHCP. Une adresse fixe prise dans cette plage aurait pu être donnée aussi à une autre machine.</dd>
+          <dt>Diagnostic</dt><dd>Consultation de la plage DHCP du réseau privé hôte dans VirtualBox avant de configurer quoi que ce soit.</dd>
+          <dt>Solution</dt><dd>Choix de <code>192.168.56.10</code>, hors de la plage, appliqué avec Netplan puis vérifié avec <code>ip a</code>.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Le nom était résolu, mais Firefox n'affichait rien</h3>
+        <dl>
+          <dt>Problème</dt><dd>Après la délégation, l'adresse <code>192.168.56.102</code> ne s'ouvrait pas dans Firefox.</dd>
+          <dt>Diagnostic</dt><dd>Le DNS répondait correctement (<code>dig</code> renvoyait bien l'adresse)&nbsp;: la panne ne venait pas du DNS, mais de l'absence de serveur web sur cette machine.</dd>
+          <dt>Solution</dt><dd>Installation d'Apache et création d'une page d'accueil. Le site s'ouvre ensuite par son nom, ce qui valide toute la chaîne.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li><strong>Résolution directe&nbsp;:</strong> <code>dig @127.0.0.1 www.testdns.test</code> répond <code>192.168.56.10</code> avec le statut <code>NOERROR</code>.</li>
+        <li><strong>Résolution inverse&nbsp;:</strong> <code>dig -x 192.168.56.10</code> renvoie <code>ns1.testdns.test</code>.</li>
+        <li><strong>Depuis le client&nbsp;:</strong> la deuxième machine résout <code>www</code>, <code>ns1</code> et <code>ftp</code> en passant par mon serveur.</li>
+        <li><strong>Délégation&nbsp;:</strong> une requête pour <code>www.client.testdns.test</code> envoyée au serveur principal renvoie <code>192.168.56.102</code>, l'adresse gérée par le second serveur.</li>
+        <li><strong>Test final&nbsp;:</strong> la page «&nbsp;Bienvenue sur le serveur Web&nbsp;» s'affiche dans Firefox à l'adresse <code>http://www.client.testdns.test</code>.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/dns/zone-directe-delegation.webp"><img src="../img/projets/dns/zone-directe-delegation.webp" width="505" height="329" alt="Fichier de zone db.testdns&nbsp;: enregistrement SOA, NS ns1, enregistrements A pour ns1, www et ftp en 192.168.56.10, puis délégation de client vers ns2.client en 192.168.56.102" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le fichier de la zone <code>testdns.test</code>, avec ses enregistrements et, en bas, la délégation de la sous-zone <code>client</code>. <strong>Pourquoi c'est important&nbsp;:</strong> tout le fonctionnement du domaine tient dans ce fichier.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dns/dig-resolution-directe.webp"><img src="../img/projets/dns/dig-resolution-directe.webp" width="703" height="404" alt="dig @127.0.0.1 www.testdns.test&nbsp;: statut NOERROR, section ANSWER avec www.testdns.test en 192.168.56.10" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la réponse du serveur à une requête sur <code>www.testdns.test</code>. <strong>Pourquoi c'est important&nbsp;:</strong> le drapeau <code>aa</code> montre que mon serveur fait autorité sur la zone, et la section ANSWER donne la bonne adresse.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dns/dig-resolution-inverse.webp"><img src="../img/projets/dns/dig-resolution-inverse.webp" width="698" height="404" alt="dig -x 192.168.56.10&nbsp;: enregistrement PTR 10.56.168.192.in-addr.arpa vers ns1.testdns.test" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la résolution inverse de <code>192.168.56.10</code>. <strong>Pourquoi c'est important&nbsp;:</strong> retrouver un nom à partir d'une adresse sert à lire des journaux et à diagnostiquer le réseau.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dns/test-delegation.webp"><img src="../img/projets/dns/test-delegation.webp" width="791" height="318" alt="dig @192.168.56.10 www.client.testdns.test depuis la machine cliente&nbsp;: statut NOERROR et réponse 192.168.56.102" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le serveur principal répond pour un nom de la sous-zone, gérée par le second serveur. <strong>Pourquoi c'est important&nbsp;:</strong> c'est la preuve que la délégation fonctionne.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dns/site-web-sous-zone.webp"><img src="../img/projets/dns/site-web-sous-zone.webp" width="688" height="335" alt="Firefox à l'adresse www.client.testdns.test&nbsp;: page Bienvenue sur le serveur Web, serveur Ubuntu-Client-DNS, sous-zone client.testdns.test, adresse 192.168.56.102" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la page web ouverte par son nom de domaine. <strong>Pourquoi c'est important&nbsp;:</strong> c'est le résultat visible pour un utilisateur, qui valide toute la configuration.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Lire et écrire un fichier de zone&nbsp;: SOA, NS, A, PTR.</li>
+        <li>Comprendre la hiérarchie du DNS et la délégation d'une sous-zone.</li>
+        <li>Tester un serveur DNS avec <code>dig</code> et vérifier une configuration avant de redémarrer le service.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Isoler une panne couche par couche&nbsp;: réseau, DNS, puis service web.</li>
+        <li>Mieux comprendre le DNS qui fait tourner mon domaine Active Directory.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>créer une zone DNS directe et inverse, déléguer une sous-zone et vérifier chaque étape avec <code>dig</code>.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>la rigueur sur le numéro de série du SOA&nbsp;: il faut l'augmenter à chaque modification de la zone, sinon un serveur secondaire ne récupère pas les changements. Je veux aussi mettre en place un serveur secondaire avec transfert de zone.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>pour diagnostiquer les problèmes de résolution de noms, très fréquents en support, et pour administrer le DNS d'un domaine Windows.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/serveur-dhcp.html"><span>Projet précédent</span>Serveur DHCP</a>
+  <a class="next" href="../projets/inventaire-ocs-glpi.html"><span>Projet suivant</span>Inventaire avec OCS et GLPI</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

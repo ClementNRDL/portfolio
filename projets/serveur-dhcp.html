@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Serveur DHCP | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : installer et configurer un serveur DHCP isc-dhcp-server sous Ubuntu dans VirtualBox, créer une étendue, puis tester l'attribution, la panne du service, plusieurs clients et le renouvellement des baux.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Serveur DHCP</p>
+  <h1>Serveur DHCP</h1>
+  <p class="lede">Monter un serveur qui distribue automatiquement les adresses IP d'un réseau isolé, puis vérifier son comportement dans tous les cas&nbsp;: un client, plusieurs clients, service arrêté, nouvelle demande et renouvellement de bail.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>TP «&nbsp;Mettre en place un serveur DHCP&nbsp;», septembre 2026</dd></div>
+    <div><dt>Type</dt><dd>TP de 2e année, option SISR</dd></div>
+    <div><dt>Environnement</dt><dd>VirtualBox, Ubuntu, isc-dhcp-server, nmcli, dhclient</dd></div>
+    <div><dt>Compte rendu</dt><dd><a href="../docs/systemes-reseaux/serveur-dhcp.pdf">Compte rendu complet (PDF, 23 pages)</a></dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Dans un réseau d'entreprise, configurer à la main l'adresse IP de chaque poste prend du temps et provoque des erreurs, comme deux machines avec la même adresse. Un serveur DHCP (<em>Dynamic Host Configuration Protocol</em>) règle le problème&nbsp;: il prête automatiquement une adresse libre à chaque machine qui se connecte, pour une durée limitée appelée bail.</p>
+      <p>Le besoin du TP&nbsp;: mettre en place ce service sous Linux, dans un réseau de test isolé, et prouver qu'il fonctionne.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Installer un serveur DHCP sous Ubuntu dans une machine virtuelle.</li>
+        <li>Lui donner une adresse IP fixe et définir la plage d'adresses à distribuer (l'étendue).</li>
+        <li>Vérifier qu'un client reçoit bien une adresse, puis tester plusieurs clients, une panne du service, une nouvelle demande et le renouvellement d'un bail.</li>
+        <li>Contrainte&nbsp;: le réseau de test doit être isolé, pour que ce soit bien mon serveur qui distribue les adresses et pas celui de VirtualBox.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>VirtualBox, avec une machine serveur Ubuntu et deux machines clientes Ubuntu</li>
+        <li>Serveur&nbsp;: une carte en NAT (accès à Internet pour les mises à jour) et une carte en réseau interne (<code>enp0s8</code>) pour le DHCP</li>
+        <li>Réseau interne <code>192.168.50.0/24</code>, serveur en <code>192.168.50.1</code>, étendue de <code>192.168.50.10</code> à <code>192.168.50.50</code></li>
+        <li>Paquet <code>isc-dhcp-server</code>, outils <code>nmcli</code>, <code>ip a</code>, <code>systemctl</code>, <code>dhclient</code>, <code>ping</code></li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Préparation de la machine virtuelle.</strong> Installation d'Ubuntu dans VirtualBox, avec deux cartes réseau&nbsp;: NAT pour Internet, réseau interne pour le TP. Repérage des interfaces avec <code>ip a</code>&nbsp;: <code>enp0s3</code> pour le NAT, <code>enp0s8</code> pour le réseau interne.</li>
+        <li><strong>Installation du service.</strong> Mise à jour de la liste des paquets avec <code>sudo apt update</code>, puis installation de <code>isc-dhcp-server</code>.</li>
+        <li><strong>Choix de l'interface d'écoute.</strong> Dans <code>/etc/default/isc-dhcp-server</code>, le service est limité à <code>enp0s8</code> pour ne jamais répondre sur le réseau NAT.</li>
+        <li><strong>Adresse fixe du serveur.</strong> Avec <code>nmcli</code>, l'interface interne reçoit l'adresse fixe <code>192.168.50.1/24</code>, pour que les clients sachent toujours où trouver le serveur.</li>
+        <li><strong>Création de l'étendue.</strong> Dans <code>/etc/dhcp/dhcpd.conf</code>, déclaration du sous-réseau <code>192.168.50.0/24</code> et de la plage <code>192.168.50.10</code> à <code>192.168.50.50</code>, puis redémarrage et vérification du service avec <code>systemctl</code>.</li>
+        <li><strong>Tests.</strong> Six scénarios, détaillés dans la partie Résultat et tests.</li>
+      </ol>
+      <pre class="cmd"><code>subnet 192.168.50.0 netmask 255.255.255.0 {
+    range 192.168.50.10 192.168.50.50;
+}</code></pre>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>Le compte rendu est à mon nom&nbsp;: j'ai préparé les machines virtuelles, installé et configuré le serveur, mené les six tests et rédigé la documentation avec ses captures.</p>
+      <div class="todo-block small"><strong>À vérifier&nbsp;:</strong> si le TP a été fait en binôme, indique avec qui et qui a fait quoi.</div>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="issue">
+        <h3>En mode NAT, VirtualBox distribue lui-même les adresses</h3>
+        <dl>
+          <dt>Problème</dt><dd>Avec la seule carte NAT, une machine virtuelle obtient une adresse du DHCP intégré à VirtualBox, sans jamais passer par mon serveur.</dd>
+          <dt>Diagnostic</dt><dd>Un test réussi dans ces conditions n'aurait rien prouvé&nbsp;: impossible de savoir quel serveur avait répondu.</dd>
+          <dt>Solution</dt><dd>Ajout d'une deuxième carte en «&nbsp;réseau interne&nbsp;», un réseau isolé sans DHCP de VirtualBox, et service limité à cette interface (<code>enp0s8</code>).</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Que se passe-t-il quand le service tombe&nbsp;?</h3>
+        <dl>
+          <dt>Problème</dt><dd>Il fallait vérifier le comportement d'un client quand le serveur DHCP ne répond plus.</dd>
+          <dt>Diagnostic</dt><dd>Service arrêté avec <code>systemctl stop</code>, puis bail libéré sur le client (<code>dhclient -r</code>) et nouvelle demande (<code>dhclient -v</code>)&nbsp;: le client envoie des messages <code>DHCPDISCOVER</code> qui restent sans réponse, et il n'a plus d'adresse.</dd>
+          <dt>Solution</dt><dd>Redémarrage du service&nbsp;: le client obtient de nouveau une adresse. Ce test montre que le DHCP est un point unique de panne&nbsp;; en entreprise, on prévoit un deuxième serveur ou des baux assez longs.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li><strong>Attribution&nbsp;:</strong> sans serveur, le client n'a pas d'adresse&nbsp;; une fois le serveur démarré, il reçoit <code>192.168.50.10</code>.</li>
+        <li><strong>Panne du service&nbsp;:</strong> le client n'obtient aucune réponse tant que le service est arrêté.</li>
+        <li><strong>Plusieurs clients&nbsp;:</strong> deux machines reçoivent deux adresses différentes du même sous-réseau (<code>.10</code> et <code>.11</code>).</li>
+        <li><strong>Communication&nbsp;:</strong> les deux clients se joignent avec <code>ping</code>.</li>
+        <li><strong>Nouvelle demande&nbsp;:</strong> le serveur répond et attribue une nouvelle adresse (<code>.12</code>).</li>
+        <li><strong>Renouvellement et baux&nbsp;:</strong> le serveur accepte le renouvellement, et chaque bail est enregistré dans <code>/var/lib/dhcp/dhcpd.leases</code> avec son début, sa fin et l'adresse MAC du client.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/dhcp/etendue-dhcpd-conf.webp"><img src="../img/projets/dhcp/etendue-dhcpd-conf.webp" width="770" height="190" alt="Fichier dhcpd.conf dans nano&nbsp;: déclaration du sous-réseau 192.168.50.0 masque 255.255.255.0 avec la plage 192.168.50.10 à 192.168.50.50" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> l'étendue déclarée dans <code>/etc/dhcp/dhcpd.conf</code>. <strong>Pourquoi c'est important&nbsp;:</strong> c'est le cœur de la configuration&nbsp;; elle fixe les 41 adresses que le serveur a le droit de prêter.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dhcp/service-actif.webp"><img src="../img/projets/dhcp/service-actif.webp" width="1112" height="405" alt="systemctl status isc-dhcp-server&nbsp;: service active (running), à l'écoute sur enp0s8 pour le réseau 192.168.50.0/24" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le service actif, qui écoute uniquement sur <code>enp0s8</code> pour le réseau <code>192.168.50.0/24</code>. <strong>Pourquoi c'est important&nbsp;:</strong> cela confirme que la configuration est valide et que le serveur ne répond pas sur le réseau NAT.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dhcp/client-adresse-recue.webp"><img src="../img/projets/dhcp/client-adresse-recue.webp" width="928" height="259" alt="ip a sur la machine cliente&nbsp;: interface enp0s3 avec l'adresse 192.168.50.10/24 attribuée dynamiquement" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la machine cliente a reçu <code>192.168.50.10</code>, marquée «&nbsp;dynamic&nbsp;». <strong>Pourquoi c'est important&nbsp;:</strong> c'est la preuve que l'adresse vient bien de mon serveur, la première de l'étendue.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dhcp/panne-dhcpdiscover.webp"><img src="../img/projets/dhcp/panne-dhcpdiscover.webp" width="715" height="209" alt="dhclient -v sur le client&nbsp;: messages DHCPDISCOVER envoyés vers 255.255.255.255 port 67, sans réponse" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> pendant la panne, le client diffuse des <code>DHCPDISCOVER</code> qui restent sans réponse. <strong>Pourquoi c'est important&nbsp;:</strong> on voit le début de l'échange DHCP et ce qui se passe quand le serveur manque.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/dhcp/baux-dhcp.webp"><img src="../img/projets/dhcp/baux-dhcp.webp" width="688" height="321" alt="Fichier dhcpd.leases&nbsp;: bail de 192.168.50.10 avec ses dates de début et de fin, l'état active et l'adresse MAC du client" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le fichier des baux, avec l'adresse prêtée, sa durée et l'adresse MAC du client. <strong>Pourquoi c'est important&nbsp;:</strong> en cas de problème, ce fichier permet de retrouver quelle machine avait quelle adresse à quel moment.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Comprendre l'échange DHCP et la notion de bail.</li>
+        <li>Configurer un service Linux&nbsp;: fichier de configuration, interface d'écoute, <code>systemctl</code>.</li>
+        <li>Choisir le bon mode réseau dans VirtualBox (NAT, réseau interne) selon ce que l'on veut tester.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Tester aussi les cas d'échec, pas seulement le cas qui marche.</li>
+        <li>Documenter chaque commande et son résultat pour qu'un autre technicien puisse refaire l'installation.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>installer un serveur DHCP sous Linux, définir une étendue et diagnostiquer un client qui ne reçoit pas d'adresse.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>les options de l'étendue&nbsp;: passerelle (<code>option routers</code>), serveurs DNS et réservations d'adresses pour les imprimantes ou les serveurs.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>dès qu'il faudra monter un réseau, et pour diagnostiquer un poste qui se retrouve sans adresse IP.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/mise-en-ligne-portfolio.html"><span>Projet précédent</span>Mise en ligne du portfolio</a>
+  <a class="next" href="../projets/serveur-dns.html"><span>Projet suivant</span>Serveur DNS</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

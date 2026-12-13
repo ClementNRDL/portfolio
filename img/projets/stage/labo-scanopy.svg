@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="labo-t labo-d">
+  <title id="labo-t">Schéma de principe du labo de cartographie</title>
+  <desc id="labo-d">Dans VirtualBox, un réseau A en 192.168.10.0/24 contient un poste Windows et un serveur Ubuntu qui fait tourner Scanopy dans Docker. Une machine virtuelle Ubuntu, configurée en routeur, relie ce réseau au réseau B en 192.168.11.0/24, qui contient un poste Windows et un poste Ubuntu. Scanopy découvre les machines du réseau B à travers le routeur.</desc>
+  <rect width="800" height="400" fill="#1c2229"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <!-- cadre VirtualBox -->
+    <rect x="16" y="16" width="768" height="368" rx="8" fill="none" stroke="#3a4550" stroke-dasharray="6 6"/>
+    <text x="32" y="42" font-size="14" fill="#a3adb8">Labo de test dans VirtualBox (adresses IP statiques)</text>
+
+    <!-- réseau A -->
+    <rect x="40" y="64" width="250" height="296" rx="6" fill="#15191e" stroke="#2f3842"/>
+    <text x="58" y="92" font-size="16" font-weight="600" fill="#e7ebef">Réseau A</text>
+    <text x="58" y="113" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.10.0/24</text>
+
+    <rect x="58" y="134" width="214" height="86" rx="5" fill="#232b34" stroke="#4ade9a"/>
+    <text x="74" y="160" font-size="15" font-weight="600" fill="#e7ebef">Serveur Ubuntu</text>
+    <text x="74" y="182" font-size="13" fill="#a3adb8">Docker + Docker Compose</text>
+    <text x="74" y="202" font-size="13" fill="#4ade9a">Scanopy (interface web)</text>
+
+    <rect x="58" y="240" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="74" y="265" font-size="15" font-weight="600" fill="#e7ebef">Poste Windows</text>
+    <text x="74" y="285" font-size="13" fill="#a3adb8">client de test</text>
+
+    <!-- routeur -->
+    <rect x="320" y="160" width="160" height="96" rx="6" fill="#232b34" stroke="#f2b84b"/>
+    <text x="400" y="190" font-size="15" font-weight="600" fill="#e7ebef" text-anchor="middle">VM Ubuntu</text>
+    <text x="400" y="211" font-size="13" fill="#f2b84b" text-anchor="middle">routeur</text>
+    <text x="400" y="232" font-size="12" fill="#a3adb8" text-anchor="middle">une interface par réseau</text>
+
+    <!-- réseau B -->
+    <rect x="510" y="64" width="250" height="296" rx="6" fill="#15191e" stroke="#2f3842"/>
+    <text x="528" y="92" font-size="16" font-weight="600" fill="#e7ebef">Réseau B</text>
+    <text x="528" y="113" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.11.0/24</text>
+
+    <rect x="528" y="134" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="544" y="159" font-size="15" font-weight="600" fill="#e7ebef">Poste Windows</text>
+    <text x="544" y="179" font-size="13" fill="#a3adb8">découvert par Scanopy</text>
+
+    <rect x="528" y="210" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="544" y="235" font-size="15" font-weight="600" fill="#e7ebef">Poste Ubuntu</text>
+    <text x="544" y="255" font-size="13" fill="#a3adb8">découvert par Scanopy</text>
+
+    <!-- liens -->
+    <line x1="290" y1="208" x2="320" y2="208" stroke="#a3adb8" stroke-width="2"/>
+    <line x1="480" y1="208" x2="510" y2="208" stroke="#a3adb8" stroke-width="2"/>
+
+    <!-- découverte à travers le routeur -->
+    <path d="M 272 150 C 360 100, 450 100, 528 150" fill="none" stroke="#4ade9a" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <polygon points="528,150 516,147 522,139" fill="#4ade9a"/>
+    <text x="400" y="104" font-size="13" fill="#4ade9a" text-anchor="middle">scan et ping à travers le routeur</text>
+
+  </g>
+</svg>

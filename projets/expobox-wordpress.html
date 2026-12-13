@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Site WordPress pour Expobox | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : site WordPress d'Expobox, entreprise de location de stands pour salons professionnels, avec catalogue, formulaire de contact et base de données MySQL.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Expobox</p>
+  <h1>Site WordPress pour Expobox</h1>
+  <p class="lede">Le site d'une entreprise qui loue des stands pour les salons professionnels&nbsp;: présentation, catalogue, formulaire de contact, et la base de données qui stocke le tout.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>Expobox, Bloc 1 (compétence C3), mai 2026</dd></div>
+    <div><dt>Type</dt><dd>Projet de formation individuel</dd></div>
+    <div><dt>Environnement</dt><dd>WordPress, éditeur de blocs, WooCommerce, MySQL, phpMyAdmin</dd></div>
+    <div><dt>Ma contribution</dt><dd>J'ai réalisé seul l'ensemble du projet, de l'installation au site final.</dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Expobox loue tout ce qu'il faut pour exposer sur un salon professionnel&nbsp;: stands modulables, matériel numérique, mobilier et décoration, avec un accompagnement clé en main.</p>
+      <p>Le besoin&nbsp;: un site qui présente l'entreprise et son catalogue, et qui permette aux clients de faire une demande de devis ou de contact.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Créer les pages Accueil, À propos, Services et Contact.</li>
+        <li>Présenter et gérer les produits du catalogue.</li>
+        <li>Intégrer un formulaire de contact.</li>
+        <li>Comprendre où et comment WordPress enregistre ces données.</li>
+        <li><span class="todo">Contraintes du sujet (délai, charte graphique, hébergement) à compléter.</span></li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>WordPress et son éditeur de blocs (Gutenberg)</li>
+        <li>WooCommerce pour le catalogue, et une extension de formulaires</li>
+        <li>Base de données MySQL, consultée avec phpMyAdmin</li>
+        <li>Serveur web <span class="todo">local (WampServer ?) ou hébergé&nbsp;: à préciser</span></li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Mise en place de WordPress</strong> et de sa base de données MySQL.</li>
+        <li><strong>Construction des pages</strong> avec l'éditeur de blocs&nbsp;: chaque page est découpée en sections faites de conteneurs, de colonnes, de textes et d'images. La vue en liste permet de garder la structure lisible.</li>
+        <li><strong>Catalogue et gestion des produits</strong> avec WooCommerce.</li>
+        <li><strong>Formulaire de contact</strong> intégré à la page Contact.</li>
+        <li><strong>Étude de la base de données</strong> dans phpMyAdmin&nbsp;: tables du cœur de WordPress (pages, réglages, utilisateurs), tables de WooCommerce (préfixe <code>wp_wc_</code>) et tables de l'extension de formulaires.</li>
+      </ol>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <div class="todo-block"><strong>À compléter&nbsp;:</strong> ce que tu as conçu ou configuré toi-même (pages, catalogue, formulaire, base…). </div>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="todo-block"><strong>À compléter avec un vrai problème rencontré</strong>&nbsp;: par exemple une mise en page qui ne s'affichait pas bien sur mobile, une extension qui posait problème, ou des produits qui n'apparaissaient pas dans le catalogue. Décris le problème, ta recherche de la cause et la correction.</div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li>Un site fonctionnel avec ses pages, son catalogue de produits et son formulaire de contact.</li>
+        <li>Une base de données dont je sais identifier les tables principales et leur rôle.</li>
+      </ul>
+      <p><span class="todo">Ajoute ce que tu as testé (envoi du formulaire, affichage mobile, ajout d'un produit).</span></p>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/expobox/site.webp"><img src="../img/projets/expobox/site.webp" width="1400" height="655" alt="Page d'accueil du site Expobox&nbsp;: présentation de l'entreprise, bouton «&nbsp;Voir notre catalogue&nbsp;» et photo d'un stand" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la page d'accueil du site, avec le menu, la présentation de l'entreprise et l'accès au catalogue. <strong>Pourquoi c'est important&nbsp;:</strong> c'est le résultat visible par les clients d'Expobox.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/expobox/editeur-wordpress.webp"><img src="../img/projets/expobox/editeur-wordpress.webp" width="1400" height="662" alt="Éditeur de blocs WordPress ouvert sur la section «&nbsp;Pourquoi nous choisir&nbsp;?&nbsp;» de la page Expobox" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> l'éditeur de blocs, avec la vue en liste à gauche et la section «&nbsp;Pourquoi nous choisir&nbsp;?&nbsp;» en cours de modification. <strong>Pourquoi c'est important&nbsp;:</strong> elle montre comment la page est construite, bloc par bloc.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/expobox/phpmyadmin.webp"><img src="../img/projets/expobox/phpmyadmin.webp" width="1245" height="722" alt="phpMyAdmin&nbsp;: liste des tables de la base du site, préfixées wp_, dont celles de WooCommerce" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> les tables de la base MySQL du site dans phpMyAdmin. <strong>Pourquoi c'est important&nbsp;:</strong> derrière l'interface de WordPress, tout est stocké ici. C'est cette base qu'il faudrait sauvegarder pour pouvoir restaurer le site.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Construire un site avec un CMS et ses extensions.</li>
+        <li>Relier un site à sa base de données et identifier le rôle des tables.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Répondre au besoin d'un client&nbsp;: penser au visiteur avant de penser à l'outil.</li>
+        <li>Mener seul un projet de bout en bout et organiser mon temps.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>mettre en place un site WordPress avec un catalogue et un formulaire, et retrouver ses données dans la base MySQL.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>le côté exploitation, qui est le cœur de l'option SISR&nbsp;: mettre à jour WordPress et ses extensions, protéger le compte administrateur, sauvegarder la base et tester sa restauration.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>beaucoup de petites entreprises ont un site WordPress&nbsp;; savoir l'héberger, le sauvegarder et le sécuriser est une demande courante.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/chiffrement-openpgp.html"><span>Projet précédent</span>Chiffrement OpenPGP</a>
+  <a class="next" href="../projets/mise-en-ligne-portfolio.html"><span>Projet suivant</span>Mise en ligne du portfolio</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

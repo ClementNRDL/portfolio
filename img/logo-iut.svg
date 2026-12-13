@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 4 340 365" role="img" aria-label="Logo de l'IUT">
+  <g transform="translate(-0.5 -0.5)" fill="none" stroke-linecap="butt">
+    <path d="M209.65 41.32 A147.5 147.5 0 0 0 147.06 329.58" stroke="#faae3d" stroke-width="17"/>
+    <path d="M151.00 312.53 A130 130 0 1 0 207.27 58.70" stroke="#2174b5" stroke-width="10"/>
+    <path d="M142.61 348.87 A167.3 167.3 0 1 0 215.02 22.22" stroke="#2174b5" stroke-width="25"/>
+  </g>
+  <circle cx="180.24" cy="185.86" r="113.5" fill="#54c6ec"/>
+  <g fill="#ffffff">
+    <rect x="98" y="146" width="17" height="13"/>
+    <rect x="98" y="170" width="17" height="64"/>
+    <rect x="125" y="146" width="27" height="13"/>
+    <path d="M134 146 V196 A36.5 36.5 0 0 0 207 196 V146 H191 V196 A19.5 19.5 0 0 1 152 196 V146 Z"/>
+    <rect x="219" y="146" width="44" height="13"/>
+    <rect x="228" y="146" width="17" height="88"/>
+  </g>
+</svg>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Serveur NAS et partage réseau | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : repérer un serveur NAS sur le réseau, connecter un lecteur réseau en interface graphique et avec net use, puis partager un dossier avec un seul compte autorisé.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Serveur NAS</p>
+  <h1>Serveur NAS et partage réseau</h1>
+  <p class="lede">Repérer le serveur de stockage de la salle, s'y connecter de deux façons, puis partager un dossier entre deux postes en ne laissant entrer qu'un seul compte.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>TP «&nbsp;B3 TP02&nbsp;: le serveur NAS&nbsp;», septembre à octobre 2025</dd></div>
+    <div><dt>Type</dt><dd>TP individuel de 1re année&nbsp;; un camarade a servi de testeur pour l'accès depuis un autre poste</dd></div>
+    <div><dt>Environnement</dt><dd>Postes Windows de la salle, serveur NAS SRVNAS, Advanced IP Scanner, invite de commandes</dd></div>
+    <div><dt>Compte rendu</dt><dd><a href="../docs/systemes-reseaux/serveur-nas-partage-reseau.pdf">Compte rendu complet (PDF, 21 pages)</a></dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Un NAS (<em>Network Attached Storage</em>) est un serveur de stockage branché sur le réseau local. Il centralise les fichiers et les rend accessibles à plusieurs utilisateurs à la fois, sert à faire des sauvegardes et peut héberger d'autres services (FTP, serveur web, cloud privé).</p>
+      <p>Le réseau de la salle de TP contient un NAS. Le besoin&nbsp;: savoir le repérer, s'y connecter, puis partager un dossier entre deux postes sans l'ouvrir à tout le monde.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Expliquer le rôle d'un NAS et comparer des modèles du marché.</li>
+        <li>Détecter le NAS sur le réseau local.</li>
+        <li>Connecter un lecteur réseau, d'abord dans l'explorateur, puis en ligne de commande.</li>
+        <li>Partager un dossier avec un seul utilisateur autorisé, protégé par un mot de passe.</li>
+        <li>Contrainte&nbsp;: travailler sur le réseau partagé de la salle, donc ne rien modifier sur le NAS lui-même.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>Postes Windows de la salle, sur le réseau en <code>172.30.100.x</code></li>
+        <li>Serveur NAS de marque Iomega, nommé SRVNAS</li>
+        <li>Advanced IP Scanner pour l'analyse de la plage d'adresses</li>
+        <li>Explorateur Windows, invite de commandes (<code>net use</code>), propriétés de partage des dossiers</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Recherche et comparatif.</strong> Définition, rôle d'un NAS et comparaison de trois modèles d'entrée de gamme.</li>
+        <li><strong>Détection du NAS.</strong> Analyse de la plage <code>172.30.100.1</code> à <code>172.30.100.255</code> avec Advanced IP Scanner&nbsp;: un appareil nommé SRVNAS apparaît en <code>172.30.100.151</code>.</li>
+        <li><strong>Connexion dans l'explorateur.</strong> Lecteur réseau <code>Z:</code> vers le dossier <code>\\SRVNAS\casse</code>, test de copie d'un fichier, puis déconnexion.</li>
+        <li><strong>Même opération en ligne de commande.</strong> Connexion persistante avec <code>net use</code>, vérification de l'état de la connexion, puis suppression avec <code>net use Z: /delete</code>.</li>
+        <li><strong>Préparation du partage entre deux postes.</strong> Poste renommé «&nbsp;Poste8&nbsp;» pour simplifier le chemin d'accès, création d'un compte local dédié protégé par un mot de passe, création d'un dossier sur le disque <code>D:</code>.</li>
+        <li><strong>Restriction des droits.</strong> Dans le partage avancé, suppression du groupe «&nbsp;Tout le monde&nbsp;» et attribution des droits au seul compte dédié.</li>
+        <li><strong>Test depuis un autre poste.</strong> Un camarade connecte un lecteur réseau vers <code>\\poste8\dossierpartage</code> et saisit les identifiants du compte&nbsp;: l'accès fonctionne.</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption>Comparatif réalisé à l'étape 1 (prix relevés en septembre 2025)</caption>
+          <thead><tr><th scope="col">Modèle</th><th scope="col">Baies</th><th scope="col">Processeur</th><th scope="col">Points forts</th><th scope="col">Prix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Synology DS223j</th><td data-label="Baies">2</td><td data-label="Processeur">Realtek RTD1619B (ARM)</td><td data-label="Points forts">Interface simple, silencieux et compact</td><td data-label="Prix">220 €</td></tr>
+            <tr><th scope="row">Asustor DriveStor AS1104T</th><td data-label="Baies">4</td><td data-label="Processeur">Realtek RTD1296, 1,4 GHz</td><td data-label="Points forts">Simple à utiliser, silencieux</td><td data-label="Prix">290 €</td></tr>
+            <tr><th scope="row">QNAP TS-233</th><td data-label="Baies">2</td><td data-label="Processeur">ARM Cortex-A55 quatre cœurs, 2 GHz</td><td data-label="Points forts">Bon rapport qualité-prix, interface QTS fluide</td><td data-label="Prix">250 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>J'ai réalisé seul l'ensemble du TP&nbsp;: recherche, détection, connexions, création du compte et du partage, droits d'accès et compte rendu. Un camarade a uniquement joué le rôle de l'utilisateur distant pour tester l'accès à mon dossier partagé.</p>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="issue">
+        <h3>La déconnexion du lecteur réseau a été bloquée</h3>
+        <dl>
+          <dt>Problème</dt><dd>La commande <code>net use Z: /delete</code> ne s'est pas exécutée directement&nbsp;: Windows a signalé des fichiers ouverts sur la connexion et demandé s'il fallait forcer la fermeture.</dd>
+          <dt>Diagnostic</dt><dd>Le message indique qu'un fichier ou une recherche est encore ouvert sur le lecteur. Forcer la fermeture peut faire perdre des modifications qui n'ont pas été enregistrées.</dd>
+          <dt>Solution</dt><dd>J'ai confirmé la déconnexion forcée. Avec le recul, la bonne pratique est de fermer d'abord les fichiers ouverts sur le partage, puis de déconnecter le lecteur.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Le partage était ouvert à tout le monde par défaut</h3>
+        <dl>
+          <dt>Problème</dt><dd>À la création du partage, Windows donne des droits au groupe «&nbsp;Tout le monde&nbsp;».</dd>
+          <dt>Diagnostic</dt><dd>N'importe quel utilisateur du réseau aurait pu ouvrir le dossier, ce qui contredit l'objectif du TP.</dd>
+          <dt>Solution</dt><dd>Suppression de «&nbsp;Tout le monde&nbsp;» dans les autorisations du partage et droits donnés uniquement au compte dédié, protégé par un mot de passe.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Un mot de passe apparaissait en clair dans une capture</h3>
+        <dl>
+          <dt>Problème</dt><dd>En relisant mon compte rendu pour ce portfolio, j'ai vu que le mot de passe du partage était écrit en clair dans la commande <code>net use</code>, donc visible sur la capture.</dd>
+          <dt>Diagnostic</dt><dd>Un mot de passe saisi dans une commande reste lisible à l'écran et dans l'historique de la console.</dd>
+          <dt>Solution</dt><dd>J'ai masqué le mot de passe dans la capture et dans le PDF publiés. Désormais, je mets <code>*</code> à la place du mot de passe&nbsp;: Windows le demande alors sans l'afficher.</dd>
+        </dl>
+      </div>
+      <pre class="cmd"><code>net use Z: \\SRVNAS\casse /user:casse * /persistent:yes</code></pre>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li>Le NAS est repéré sur le réseau et accessible en lecteur <code>Z:</code>, en interface graphique comme en ligne de commande.</li>
+        <li>La copie d'un fichier vers le NAS fonctionne&nbsp;; la connexion peut être vérifiée puis supprimée proprement.</li>
+        <li>Le dossier partagé n'est accessible qu'avec le compte dédié&nbsp;: le test depuis le poste d'un camarade a réussi après saisie des identifiants.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/nas/advanced-ip-scanner.webp"><img src="../img/projets/nas/advanced-ip-scanner.webp" width="1372" height="845" alt="Advanced IP Scanner&nbsp;: liste des appareils de la plage 172.30.100.1 à 255, dont SRVNAS en 172.30.100.151, fabricant Iomega" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le résultat de l'analyse de la plage 172.30.100.1 à 255. La ligne sélectionnée est le NAS, SRVNAS, en 172.30.100.151. <strong>Pourquoi c'est important&nbsp;:</strong> sans connaître l'adresse ou le nom du serveur, impossible de s'y connecter&nbsp;; le fabricant (Iomega) confirme qu'il s'agit bien d'un appareil de stockage.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/nas/lecteur-reseau.webp"><img src="../img/projets/nas/lecteur-reseau.webp" width="823" height="489" alt="Assistant «&nbsp;Connecter un lecteur réseau&nbsp;»&nbsp;: lecteur Z: vers le dossier \\SRVNAS\casse, reconnexion à l'ouverture de session cochée" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la connexion du lecteur <code>Z:</code> au dossier <code>\\SRVNAS\casse</code> depuis l'explorateur. <strong>Pourquoi c'est important&nbsp;:</strong> c'est la méthode qu'un utilisateur peut suivre seul&nbsp;; l'option de reconnexion garde le lecteur après un redémarrage.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/nas/net-use.webp"><img src="../img/projets/nas/net-use.webp" width="957" height="280" alt="Invite de commandes&nbsp;: connexion du lecteur Z: au NAS avec net use, mot de passe masqué, puis suppression de la connexion" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la connexion du lecteur <code>Z:</code> en ligne de commande, puis sa suppression. <strong>Pourquoi c'est important&nbsp;:</strong> la ligne de commande permet de scripter ces connexions pour tout un service. Le mot de passe a été masqué avant publication.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/nas/autorisations-avant-apres.webp"><img src="../img/projets/nas/autorisations-avant-apres.webp" width="731" height="445" alt="Autorisations du partage&nbsp;: à gauche le groupe Tout le monde avec tous les droits, à droite seuls Administrateurs et le compte dédié" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> les autorisations du partage avant (à gauche, «&nbsp;Tout le monde&nbsp;») et après ma modification (à droite, seuls les administrateurs et le compte dédié). <strong>Pourquoi c'est important&nbsp;:</strong> c'est la mesure de sécurité centrale du TP.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/nas/test-acces.webp"><img src="../img/projets/nas/test-acces.webp" width="618" height="497" alt="Fenêtre Sécurité Windows demandant les identifiants pour se connecter au poste8" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le test depuis le poste d'un camarade&nbsp;: Windows demande les identifiants du compte autorisé avant d'ouvrir le dossier. <strong>Pourquoi c'est important&nbsp;:</strong> cela prouve que le dossier n'est pas accessible sans compte.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Lire un plan d'adressage et analyser une plage d'adresses IP.</li>
+        <li>Utiliser les chemins réseau (<code>\\serveur\partage</code>) et les lecteurs réseau, en graphique et en ligne de commande.</li>
+        <li>Gérer les droits d'un dossier partagé selon le principe du moindre accès.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Tester avec quelqu'un d'autre&nbsp;: un partage se valide depuis le poste de l'utilisateur, pas depuis le sien.</li>
+        <li>Respecter la confidentialité jusque dans la documentation, en vérifiant ce que montrent les captures.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>repérer un serveur sur le réseau, connecter un lecteur réseau de deux façons et créer un partage limité à un compte.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>la finesse des droits&nbsp;: j'ai donné le contrôle total au compte dédié alors que «&nbsp;Modifier&nbsp;» suffisait, et je veux mieux distinguer les autorisations de partage des autorisations NTFS du dossier.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>en support aux utilisateurs, où connecter un lecteur réseau ou corriger un accès refusé est une demande fréquente.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/active-directory.html"><span>Projet précédent</span>Domaine Active Directory</a>
+  <a class="next" href="../projets/chiffrement-openpgp.html"><span>Projet suivant</span>Chiffrement OpenPGP</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

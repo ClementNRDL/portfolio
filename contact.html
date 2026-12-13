@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Me contacter | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Contacter Clément Casse, étudiant en BTS SIO option SISR à Marseille : courriel, LinkedIn, GitHub ou formulaire de contact.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="outils.html">Outils</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+        <li><a href="reseaux.html">Réseaux</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+        <li><a href="veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <h1>Me contacter</h1>
+  <p class="lede">Pour une alternance, un stage, une question sur un projet ou un échange sur les réseaux.</p>
+</div>
+
+<section class="section contact-zone" aria-label="Formulaire et coordonnées">
+  <div class="wrap">
+    <div class="contact-grid">
+      <form class="contact-card form" name="contact" method="POST" action="merci.html" data-netlify="true" netlify-honeypot="adresse-postale">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="honeypot"><label>Ne pas remplir ce champ&nbsp;: <input name="adresse-postale" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="courriel">Email</label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn-send" type="submit">Envoyer</button>
+      </form>
+      <div class="contact-card contact-id">
+        <div class="avatar" role="img" aria-label="Emplacement de la photo de Clément Casse">CC</div>
+        <p class="contact-name">Clément Casse</p>
+        <ul class="contact-lines">
+          <li><strong>Email&nbsp;:</strong> <a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><strong>Téléphone&nbsp;:</strong> 06.21.30.23.82</li>
+          <li><strong>Localisation&nbsp;:</strong> 13005, Marseille</li>
+        </ul>
+        <div class="contact-chips">
+          <a href="https://github.com/ClementNRDL">GitHub</a>
+          <a class="wa" href="https://wa.me/33621302382">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="outils.html">Outils</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="experiences.html">Expériences</a></li>
+          <li><a href="reseaux.html">Réseaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bilan.html">Bilan</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

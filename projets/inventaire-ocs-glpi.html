@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Inventaire d'un parc avec OCS Inventory | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : installer un serveur OCS Inventory sous Ubuntu (Apache, MariaDB, PHP), inventorier un poste Windows et un poste Ubuntu avec l'agent OCS, puis installer GLPI pour la gestion du parc.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Inventaire OCS et GLPI</p>
+  <h1>Inventaire d'un parc avec OCS Inventory</h1>
+  <p class="lede">Savoir automatiquement quelles machines composent le parc et ce qu'elles contiennent&nbsp;: un serveur OCS Inventory reçoit l'inventaire d'un poste Windows et d'un poste Linux, puis GLPI est installé pour gérer ce parc.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>TP «&nbsp;Mettre en place un serveur OCS/GLPI&nbsp;», novembre 2026</dd></div>
+    <div><dt>Type</dt><dd>TP de 2e année, option SISR</dd></div>
+    <div><dt>Environnement</dt><dd>VirtualBox, Ubuntu, Apache2, MariaDB, PHP, OCS Inventory 2.12, agents OCS Windows et Linux, GLPI</dd></div>
+    <div><dt>Compte rendu</dt><dd><a href="../docs/systemes-reseaux/inventaire-ocs-glpi.pdf">Compte rendu complet (PDF, 35 pages)</a></dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Un service informatique doit savoir ce qu'il gère&nbsp;: combien de postes, quel système, quelle mémoire, quels logiciels. Tenir cette liste à la main devient vite faux. OCS Inventory la tient à jour automatiquement&nbsp;: un petit programme, l'agent, installé sur chaque poste, envoie l'inventaire de la machine au serveur.</p>
+      <p>GLPI complète OCS&nbsp;: c'est l'outil de gestion du parc et d'assistance (matériel, licences, tickets) utilisé dans beaucoup d'organisations.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Installer un serveur OCS Inventory sous Ubuntu, avec son serveur web et sa base de données.</li>
+        <li>Remonter l'inventaire d'un poste Windows et d'un poste Ubuntu grâce à l'agent OCS.</li>
+        <li>Installer GLPI sur une autre machine virtuelle, avec sa propre base de données.</li>
+        <li>Contraintes&nbsp;: sécuriser l'installation (fichier d'installation supprimé, mot de passe par défaut changé) et faire communiquer des machines placées dans des réseaux VirtualBox différents.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>Serveur OCS&nbsp;: machine virtuelle Ubuntu avec Apache2, MariaDB, PHP et les modules Perl nécessaires, OCS Inventory Server 2.12.3 téléchargé depuis GitHub</li>
+        <li>Clients&nbsp;: mon PC Windows 11 (agent OCS pour Windows) et une machine virtuelle Ubuntu 22.04 (paquet <code>ocsinventory-agent</code>)</li>
+        <li>Réseau&nbsp;: NAT avec redirection de port pour joindre le serveur depuis Windows, réseau privé hôte (Host-Only) pour le client Ubuntu</li>
+        <li>Serveur GLPI&nbsp;: autre machine virtuelle Ubuntu avec Apache2, PHP et MariaDB</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <h3>Serveur OCS Inventory</h3>
+      <ol class="steps">
+        <li><strong>Socle web.</strong> Installation d'Apache2 et de MariaDB, vérification des deux services, puis installation de PHP et redémarrage d'Apache.</li>
+        <li><strong>Installation d'OCS.</strong> Téléchargement de l'archive OCS Inventory depuis GitHub, décompression et lancement du script d'installation.</li>
+        <li><strong>Base de données.</strong> Création de la base <code>ocsweb</code> et d'un utilisateur <code>ocs</code> qui n'a des droits que sur cette base.</li>
+        <li><strong>Configuration d'Apache.</strong> Activation des fichiers de configuration d'OCS, droits du dossier de l'interface donnés à l'utilisateur d'Apache (<code>www-data</code>), installation des modules Perl.</li>
+        <li><strong>Assistant web.</strong> Sur <code>http://localhost/ocsreports</code>, connexion de l'interface à la base, mise à jour du schéma de la base proposée par OCS, puis première connexion.</li>
+        <li><strong>Sécurisation.</strong> Suppression du fichier <code>install.php</code> et remplacement du mot de passe par défaut du compte <code>admin</code>.</li>
+      </ol>
+      <h3>Inventaire des postes</h3>
+      <ol class="steps">
+        <li><strong>Accès depuis Windows.</strong> Règle de redirection de port dans VirtualBox&nbsp;: le port 8080 du PC renvoie vers le port 80 du serveur. L'interface s'ouvre sur <code>http://127.0.0.1:8080/ocsreports/</code>.</li>
+        <li><strong>Agent Windows.</strong> Installation de l'agent OCS sur mon PC, lancement d'un inventaire&nbsp;: le poste apparaît dans le tableau de bord.</li>
+        <li><strong>Agent Linux.</strong> Nouvelle machine Ubuntu sur le réseau Host-Only, test de communication avec <code>ping</code>, installation de <code>ocsinventory-agent</code> avec l'adresse du serveur, puis lancement de l'inventaire.</li>
+      </ol>
+      <h3>GLPI</h3>
+      <ol class="steps">
+        <li><strong>Socle.</strong> Nouvelle machine virtuelle à jour, avec Apache2, PHP et MariaDB.</li>
+        <li><strong>Base dédiée.</strong> Base <code>glpi</code> en <code>utf8mb4</code> et utilisateur dédié, avec des droits limités à cette base.</li>
+        <li><strong>Installation.</strong> Téléchargement de GLPI, copie dans le dossier d'Apache, propriété des fichiers donnée à <code>www-data</code>, adresse sur le réseau privé hôte.</li>
+        <li><strong>Assistant web.</strong> Connexion à MariaDB réussie, choix de la base <code>glpi</code>, initialisation des tables, puis accès au tableau de bord.</li>
+      </ol>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>Le compte rendu est à mon nom&nbsp;: j'ai installé les deux serveurs, déployé les agents sur Windows et sur Ubuntu, réglé le réseau entre les machines et rédigé la documentation.</p>
+      <div class="todo-block small"><strong>À vérifier&nbsp;:</strong> si le TP a été fait en binôme, indique avec qui et qui a fait quoi.</div>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="issue">
+        <h3>La base de données n'était pas à la version attendue</h3>
+        <dl>
+          <dt>Problème</dt><dd>À la première ouverture de l'interface, OCS a signalé une base en version 7068 alors qu'il attendait la version 7079.</dd>
+          <dt>Diagnostic</dt><dd>Le script d'installation avait créé un schéma plus ancien que celui de l'interface web.</dd>
+          <dt>Solution</dt><dd>Lancement de la mise à jour proposée par OCS («&nbsp;Perform the update&nbsp;»), puis accès normal à la page de connexion.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Deux alertes de sécurité après l'installation</h3>
+        <dl>
+          <dt>Problème</dt><dd>OCS affichait que le fichier <code>install.php</code> était toujours présent et que le compte <code>admin</code> utilisait encore son mot de passe par défaut.</dd>
+          <dt>Diagnostic</dt><dd>Avec ce fichier, n'importe qui peut relancer l'installation&nbsp;; avec le mot de passe par défaut, n'importe qui peut se connecter.</dd>
+          <dt>Solution</dt><dd>Suppression de <code>install.php</code> et nouveau mot de passe pour le compte <code>admin</code> dans «&nbsp;Mon compte&nbsp;». Les deux alertes ont disparu.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Joindre le serveur depuis le PC Windows</h3>
+        <dl>
+          <dt>Problème</dt><dd>Le serveur OCS était en NAT&nbsp;: le PC Windows ne pouvait pas le joindre directement.</dd>
+          <dt>Diagnostic</dt><dd>En NAT, la machine virtuelle est cachée derrière l'hôte&nbsp;; il faut ouvrir explicitement un port.</dd>
+          <dt>Solution</dt><dd>Redirection du port 8080 de l'hôte vers le port 80 du serveur. Pour le client Ubuntu, j'ai plutôt utilisé un réseau privé hôte, où les deux machines se voient directement.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Des mots de passe en clair dans le compte rendu</h3>
+        <dl>
+          <dt>Problème</dt><dd>En préparant ce portfolio, j'ai vu que les mots de passe des deux utilisateurs MariaDB apparaissaient dans les captures des commandes <code>CREATE USER</code>.</dd>
+          <dt>Solution</dt><dd>Je les ai masqués dans le PDF publié. Dans un vrai déploiement, il faudrait aussi les changer, puisqu'ils ont été affichés.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li>L'interface OCS est accessible dans la machine virtuelle et depuis Windows par la redirection de port.</li>
+        <li>Le tableau de bord compte 2 machines&nbsp;: mon PC sous Windows 11 Professionnel et la machine Ubuntu 22.04, avec pour chacune la mémoire, le processeur, l'utilisateur et la date du dernier inventaire.</li>
+        <li>GLPI est installé&nbsp;: la connexion à la base réussit et le tableau de bord s'affiche.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/ocs/tableau-de-bord.webp"><img src="../img/projets/ocs/tableau-de-bord.webp" width="1649" height="796" alt="Tableau de bord OCS Inventory&nbsp;: 2 machines, dont 1 Windows et 1 Unix, et deux agents différents, Windows et Unix" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le tableau de bord d'OCS avec deux machines, une Windows et une Unix, remontées par deux agents différents. <strong>Pourquoi c'est important&nbsp;:</strong> c'est la preuve que l'inventaire fonctionne sur les deux systèmes.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ocs/inventaire-machines.webp"><img src="../img/projets/ocs/inventaire-machines.webp" width="1891" height="217" alt="Liste des machines dans OCS&nbsp;: un poste Windows 11 Professionnel avec 16 Go de mémoire et une machine Ubuntu 22.04, inventoriés le 25 novembre 2026" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le détail des deux machines inventoriées&nbsp;: système, mémoire, processeur et date du dernier inventaire. <strong>Pourquoi c'est important&nbsp;:</strong> ces informations sont remontées sans aucune saisie manuelle.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ocs/mise-a-jour-base.webp"><img src="../img/projets/ocs/mise-a-jour-base.webp" width="1139" height="461" alt="Interface d'installation d'OCS&nbsp;: base existante en version 7068, version attendue 7079, bouton Perform the update" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> l'écart de version de la base détecté par OCS. <strong>Pourquoi c'est important&nbsp;:</strong> c'est le premier problème rencontré&nbsp;; la mise à jour du schéma l'a réglé.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ocs/redirection-port.webp"><img src="../img/projets/ocs/redirection-port.webp" width="628" height="382" alt="Règle de redirection de ports VirtualBox nommée OCS&nbsp;: TCP, IP hôte 127.0.0.1, port hôte 8080, port invité 80" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la règle qui envoie le port 8080 du PC vers le port 80 du serveur. <strong>Pourquoi c'est important&nbsp;:</strong> sans elle, l'agent Windows ne pouvait pas joindre le serveur.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ocs/agent-ubuntu.webp"><img src="../img/projets/ocs/agent-ubuntu.webp" width="887" height="414" alt="Configuration du paquet ocsinventory-agent sur Ubuntu&nbsp;: adresse du serveur http://192.168.56.104/ocsinventory" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> l'adresse du serveur donnée à l'agent Linux pendant son installation. <strong>Pourquoi c'est important&nbsp;:</strong> c'est ce réglage qui permet à l'agent d'envoyer l'inventaire au bon serveur.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ocs/glpi-tableau-de-bord.webp"><img src="../img/projets/ocs/glpi-tableau-de-bord.webp" width="1068" height="629" alt="Tableau de bord de GLPI après installation, avec un bandeau d'avertissements de sécurité" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> GLPI installé, avec un bandeau d'avertissements de sécurité. <strong>Pourquoi c'est important&nbsp;:</strong> l'installation fonctionne, et le bandeau liste les réglages à faire avant une vraie mise en service (voir le bilan).</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Installer une application web complète sous Linux&nbsp;: Apache, PHP, MariaDB.</li>
+        <li>Créer une base de données et un utilisateur limité à cette base.</li>
+        <li>Déployer un agent sur Windows et sur Linux, et utiliser la redirection de port.</li>
+        <li>Découvrir GLPI, un outil de gestion de parc très répandu dans les services informatiques.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Lire les alertes d'une application et les traiter tout de suite au lieu de les ignorer.</li>
+        <li>Vérifier ce que montre la documentation avant de la publier.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>installer un serveur d'inventaire, déployer ses agents et installer GLPI avec sa base de données.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>la sécurisation de GLPI, en traitant les avertissements affichés&nbsp;: mots de passe des comptes par défaut, version de PHP, dossier racine du serveur web et cookies de session. Je veux aussi relier OCS à GLPI, pour que l'inventaire alimente directement le parc.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>en entreprise, où GLPI sert au quotidien pour le parc et les tickets d'assistance.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/serveur-dns.html"><span>Projet précédent</span>Serveur DNS avec BIND9</a>
+  <a class="next" href="../projets/active-directory.html"><span>Projet suivant</span>Domaine Active Directory</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

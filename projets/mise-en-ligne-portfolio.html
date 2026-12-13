@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Mise en ligne du portfolio | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : hébergement du portfolio sur GitHub et Netlify, déploiement automatique, en-têtes de sécurité HTTP, organisation des fichiers et masquage des données sensibles.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Mise en ligne du portfolio</p>
+  <h1>Mise en ligne du portfolio</h1>
+  <p class="lede">Le site que vous lisez est aussi un projet SISR&nbsp;: il faut l'héberger, le déployer, le sécuriser et veiller à ce qu'il ne publie aucune donnée sensible.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>Portfolio professionnel, depuis octobre 2025</dd></div>
+    <div><dt>Type</dt><dd>Projet personnel et individuel, demandé par le guide du portfolio de 2e année</dd></div>
+    <div><dt>Environnement</dt><dd>VS Code, HTML, CSS et JavaScript sans framework, GitHub, Netlify</dd></div>
+    <div><dt>Code source</dt><dd><a href="https://github.com/ClementNRDL/myportfolio">github.com/ClementNRDL/myportfolio</a></dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Un recruteur ou un jury doit pouvoir consulter mon travail sans explication supplémentaire, depuis n'importe quel appareil. Le portfolio doit donc être en ligne en permanence, rapide, lisible sur téléphone, et ne jamais exposer d'information confidentielle.</p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Publier le site gratuitement, avec une adresse stable et le HTTPS.</li>
+        <li>Mettre à jour le site sans manipulation manuelle sur un serveur.</li>
+        <li>Afficher correctement chaque page sur ordinateur, tablette et smartphone.</li>
+        <li>Limiter le poids des pages et ne dépendre d'aucun service tiers au chargement.</li>
+        <li>Ne publier ni mot de passe, ni adresse personnelle, ni donnée d'entreprise.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>Éditeur&nbsp;: Visual Studio Code</li>
+        <li>Site statique&nbsp;: HTML, CSS et un petit fichier JavaScript, sans framework</li>
+        <li>Gestion de versions&nbsp;: dépôt public GitHub</li>
+        <li>Hébergement&nbsp;: Netlify, relié au dépôt GitHub</li>
+        <li>Sécurité&nbsp;: fichier <code>_headers</code> pour les en-têtes HTTP, politique de sécurité du contenu dans chaque page</li>
+      </ul>
+      <p>Organisation des fichiers&nbsp;:</p>
+      <pre class="cmd"><code>/              pages principales (index.html, profil.html…)
+/projets/      une page par fiche projet
+/experiences/  la fiche du stage
+/css/          style.css, la feuille de style unique
+/js/           main.js, le menu sur mobile
+/img/          images, rangées par projet
+/docs/         comptes rendus PDF, rangés par thème
+/fonts/        polices hébergées sur le site
+_headers       en-têtes de sécurité pour Netlify</code></pre>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Première version (octobre 2025)</strong>&nbsp;: une seule page HTML mise en forme avec Tailwind, chargé depuis un CDN, et un fond animé.</li>
+        <li><strong>Hébergement</strong>&nbsp;: dépôt GitHub relié à Netlify. Chaque modification envoyée sur GitHub déclenche un nouveau déploiement automatique du site.</li>
+        <li><strong>Bilan de la première version face au guide</strong>&nbsp;: pas de menu sur smartphone, contenus visibles uniquement au survol de la souris, images cassées, dépôt de 264 Mo à cause des vidéos et des PDF.</li>
+        <li><strong>Refonte (décembre 2026)</strong>&nbsp;: une page par rubrique du guide, fichiers rangés par dossier, images converties au format WebP, PDF allégés de 66 à 39 Mo.</li>
+        <li><strong>Sécurisation</strong>&nbsp;: en-têtes HTTP de sécurité, polices hébergées sur le site plutôt que chez Google, captures et PDF relus pour masquer mots de passe et adresses.</li>
+        <li><strong>Formulaire de contact</strong> géré par Netlify, avec un champ piège invisible contre les robots.</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption>Les en-têtes de sécurité envoyés par le site</caption>
+          <thead><tr><th scope="col">En-tête</th><th scope="col">Ce qu'il empêche</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Content-Security-Policy</code></th><td data-label="Rôle">Le chargement de scripts, styles ou images venant d'un autre site&nbsp;: seul le contenu du portfolio lui-même est autorisé.</td></tr>
+            <tr><th scope="row"><code>X-Frame-Options: DENY</code></th><td data-label="Rôle">L'affichage du site dans un cadre sur une autre page, utilisé pour piéger les clics.</td></tr>
+            <tr><th scope="row"><code>X-Content-Type-Options: nosniff</code></th><td data-label="Rôle">Qu'un navigateur interprète un fichier autrement que comme son type déclaré.</td></tr>
+            <tr><th scope="row"><code>Referrer-Policy</code></th><td data-label="Rôle">L'envoi de l'adresse complète des pages visitées aux sites vers lesquels pointent les liens.</td></tr>
+            <tr><th scope="row"><code>Permissions-Policy</code></th><td data-label="Rôle">L'accès à la caméra, au micro, à la position et au paiement, dont le site n'a pas besoin.</td></tr>
+            <tr><th scope="row"><code>Strict-Transport-Security</code></th><td data-label="Rôle">Une connexion non chiffrée&nbsp;: le navigateur passe toujours en HTTPS.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>J'ai créé et publié la première version, configuré le dépôt GitHub et le déploiement sur Netlify, rassemblé et sélectionné les contenus et les captures de mes projets.</p>
+      <div class="todo-block"><strong>À compléter honnêtement&nbsp;:</strong> précise ce que tu as fait toi-même dans la refonte de décembre 2026 et avec quelle aide (enseignant, documentation, outil d'IA). Le jury peut te demander d'expliquer chaque choix technique de cette page&nbsp;: vérifie que tu sais le faire.</div>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="issue">
+        <h3>Des images visibles sur mon PC mais cassées en ligne</h3>
+        <dl>
+          <dt>Problème</dt><dd>Sur la première version, certaines images s'affichaient sur mon ordinateur mais pas sur le site publié.</dd>
+          <dt>Diagnostic</dt><dd>Le code appelait <code>scanopy.png</code> alors que le fichier s'appelait <code>Scanopy.png</code>. Windows ne distingue pas les majuscules dans les noms de fichiers, alors que les serveurs Linux de Netlify les distinguent. D'autres images étaient appelées dans le code mais n'avaient jamais été envoyées sur GitHub.</dd>
+          <dt>Solution</dt><dd>Tous les noms de fichiers sont désormais en minuscules, sans espace ni accent, et chaque image et chaque lien sont vérifiés avant la mise en ligne.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Un site trop lourd et illisible sur téléphone</h3>
+        <dl>
+          <dt>Problème</dt><dd>Le dépôt pesait 264 Mo, dont 50 Mo de vidéos de fond, et le détail des projets n'apparaissait qu'au survol de la souris.</dd>
+          <dt>Diagnostic</dt><dd>Un smartphone n'a pas de survol&nbsp;: le jury aurait vu des cartes sans contenu. Et chaque vidéo devait être téléchargée avant d'être affichée.</dd>
+          <dt>Solution</dt><dd>Contenus affichés directement dans des pages dédiées, vidéos supprimées, images compressées au format WebP, menu adapté au mobile.</dd>
+        </dl>
+      </div>
+      <div class="issue">
+        <h3>Des données personnelles dans les captures</h3>
+        <dl>
+          <dt>Problème</dt><dd>En relisant mes captures, j'ai trouvé un mot de passe dans une commande et des adresses de messagerie personnelles.</dd>
+          <dt>Solution</dt><dd>Masquage dans les images et dans les PDF publiés. Voir l'exemple détaillé dans la <a href="../projets/serveur-nas.html#difficultes">fiche du serveur NAS</a>.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li>Le site est en ligne à l'adresse <span class="todo">adresse Netlify à compléter</span>, en HTTPS.</li>
+        <li>Chaque page a été vérifiée sur un écran d'ordinateur et sur un écran de smartphone simulé.</li>
+        <li>Tous les liens internes, images et PDF ont été contrôlés&nbsp;: aucun lien cassé.</li>
+      </ul>
+      <p><span class="todo">Teste aussi sur ton propre téléphone et note-le ici.</span></p>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/portfolio/portfolio-v2.webp"><img src="../img/projets/portfolio/portfolio-v2.webp" width="1400" height="875" alt="Page d'accueil de la version actuelle du portfolio" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la page d'accueil de la version actuelle, avec le menu des rubriques du guide. <strong>Pourquoi c'est important&nbsp;:</strong> chaque rubrique demandée est accessible en un clic depuis toutes les pages.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/portfolio/ancien-portfolio.webp"><img src="../img/projets/portfolio/ancien-portfolio.webp" width="1283" height="500" alt="Page d'accueil de la première version du portfolio, sur fond noir" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la première version du site, sur une seule page. <strong>Pourquoi c'est important&nbsp;:</strong> la comparaison avec la version actuelle montre le chemin parcouru.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/portfolio/vscode.webp"><img src="../img/projets/portfolio/vscode.webp" width="1061" height="1014" alt="En-tête HTML de la première version du portfolio dans Visual Studio Code&nbsp;: chargement de Tailwind par CDN et de la police Google Fonts" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le code de la première version dans Visual Studio Code. <strong>Pourquoi c'est important&nbsp;:</strong> on y voit Tailwind chargé depuis un CDN et la police chargée chez Google Fonts. Ces deux appels à des services extérieurs ont disparu de la version actuelle, ce qui permet une politique de sécurité du contenu stricte.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/portfolio/github.webp"><img src="../img/projets/portfolio/github.webp" width="1249" height="501" alt="Profil GitHub ClementNRDL avec le dépôt public myportfolio" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le dépôt public <code>myportfolio</code> sur mon compte GitHub. <strong>Pourquoi c'est important&nbsp;:</strong> tout l'historique des modifications du site y est conservé, ce qui sert aussi de sauvegarde.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/portfolio/netlify.webp"><img src="../img/projets/portfolio/netlify.webp" width="1276" height="565" alt="Page d'accueil de la plateforme Netlify" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la plateforme Netlify, qui héberge le site. <span class="todo">Remplace-la par une capture de ton tableau de bord Netlify montrant la liste des déploiements.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Héberger un site et automatiser son déploiement depuis un dépôt Git.</li>
+        <li>Comprendre les en-têtes HTTP de sécurité et le rôle de la politique de sécurité du contenu.</li>
+        <li>Organiser les fichiers d'un projet et tenir compte des différences entre Windows et Linux.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Relire mon propre travail avec l'œil de quelqu'un d'autre, ici un jury sur smartphone.</li>
+        <li>Appliquer la confidentialité à mes propres documents, pas seulement en entreprise.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>publier un site, le mettre à jour par un simple envoi sur GitHub et le protéger par des en-têtes HTTP.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>passer sur un nom de domaine personnel et surveiller la disponibilité du site.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>pour héberger et sécuriser un site d'entreprise, et je continuerai à faire vivre ce portfolio après le BTS.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/expobox-wordpress.html"><span>Projet précédent</span>Site WordPress Expobox</a>
+  <a class="next" href="../projets/serveur-dhcp.html"><span>Projet suivant</span>Serveur DHCP sous Ubuntu</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

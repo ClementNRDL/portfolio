@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Mes projets réalisés en formation | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Projets de BTS SIO SISR de Clément Casse : serveurs DHCP et DNS, inventaire OCS et GLPI, Active Directory, serveur NAS, cartographie réseau avec Scanopy, site WordPress Expobox et mise en ligne du portfolio, chacun documenté par une fiche complète.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="outils.html">Outils</a></li>
+        <li><a href="projets.html" aria-current="page">Projets</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+        <li><a href="reseaux.html">Réseaux</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+        <li><a href="veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <h1>Mes projets réalisés en formation</h1>
+</div>
+
+<section class="section" aria-labelledby="liste">
+  <div class="wrap">
+    <h2 id="liste" class="visually-hidden">Liste des projets</h2>
+    <ul class="project-list">
+      <li>
+        <div class="project-row">
+          <a href="projets/inventaire-ocs-glpi.html" tabindex="-1" aria-hidden="true"><img src="img/projets/ocs/une-ocs.webp" width="388" height="383" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/inventaire-ocs-glpi.html">Inventaire d'un parc avec OCS Inventory</a></h3>
+            <p class="meta">Novembre 2026, TP de 2e année</p>
+            <p>Un serveur d'inventaire qui recense automatiquement un poste Windows et un poste Linux, puis GLPI pour gérer le parc.</p>
+            <ul class="tags"><li>OCS Inventory</li><li>GLPI</li><li>Apache</li><li>MariaDB</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/serveur-dns.html" tabindex="-1" aria-hidden="true"><img src="img/projets/dns/une-dns.webp" width="503" height="503" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/serveur-dns.html">Serveur DNS</a></h3>
+            <p class="meta">Octobre 2026, TP de 2e année</p>
+            <p>Un domaine de test avec zone directe et inverse, une sous-zone déléguée à un second serveur et un site web ouvert par son nom.</p>
+            <ul class="tags"><li>BIND9</li><li>DNS</li><li>dig</li><li>Apache</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/serveur-dhcp.html" tabindex="-1" aria-hidden="true"><img src="img/projets/dhcp/une-datacenter.webp" width="791" height="416" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/serveur-dhcp.html">Serveur DHCP</a></h3>
+            <p class="meta">Septembre 2026, TP de 2e année</p>
+            <p>Un serveur qui distribue automatiquement les adresses d'un réseau isolé, testé avec plusieurs clients, une panne et le renouvellement des baux.</p>
+            <ul class="tags"><li>Ubuntu</li><li>isc-dhcp-server</li><li>VirtualBox</li><li>Adressage IP</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="experiences/stage-provence-metropole-logement.html#scanopy" tabindex="-1" aria-hidden="true"><img src="img/projets/stage/une-scanopy.webp" width="492" height="494" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="experiences/stage-provence-metropole-logement.html#scanopy">Cartographie réseau avec Scanopy</a></h3>
+            <p class="meta">Juin 2026, projet de stage chez Provence Métropole Logement</p>
+            <p>Installer Scanopy dans Docker sur un serveur Ubuntu, monter un réseau de test à deux sous-réseaux reliés par un routeur, puis vérifier que l'outil découvre et cartographie toutes les machines.</p>
+            <ul class="tags"><li>Ubuntu</li><li>Docker</li><li>Scanopy</li><li>Routage</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/active-directory.html" tabindex="-1" aria-hidden="true"><img src="img/projets/ad/une-active-directory.webp" width="876" height="410" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/active-directory.html">Mise en place d'un domaine Active Directory</a></h3>
+            <p class="meta">Mai 2026, projet individuel en BTS</p>
+            <p>Un contrôleur de domaine pour une entreprise de trois services, des comptes rangés par service et des règles de sécurité appliquées automatiquement à tous les postes.</p>
+            <ul class="tags"><li>Windows Server</li><li>AD DS</li><li>DNS</li><li>GPO</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/expobox-wordpress.html" tabindex="-1" aria-hidden="true"><img src="img/projets/expobox/une-expobox.webp" width="600" height="302" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/expobox-wordpress.html">Site WordPress pour Expobox</a></h3>
+            <p class="meta">Mai 2026, projet individuel</p>
+            <p>Le site d'une entreprise de location de stands pour salons professionnels&nbsp;: pages, catalogue, formulaire de contact et base de données.</p>
+            <ul class="tags"><li>WordPress</li><li>MySQL</li><li>phpMyAdmin</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/serveur-nas.html" tabindex="-1" aria-hidden="true"><img src="img/projets/nas/une-baie-serveurs.webp" width="696" height="406" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/serveur-nas.html">Serveur NAS et partage réseau</a></h3>
+            <p class="meta">Octobre 2025, TP individuel</p>
+            <p>Repérer le serveur de stockage de la salle, s'y connecter en interface graphique puis en ligne de commande, et partager un dossier avec un seul compte autorisé.</p>
+            <ul class="tags"><li>Réseau IP</li><li>Partage Windows</li><li>net use</li><li>Droits d'accès</li></ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="project-row">
+          <a href="projets/mise-en-ligne-portfolio.html" tabindex="-1" aria-hidden="true"><img src="img/projets/portfolio/une-portfolio.webp" width="1124" height="441" alt="" loading="lazy"></a>
+          <div>
+            <h3><a href="projets/mise-en-ligne-portfolio.html">Mise en ligne du portfolio</a></h3>
+            <p class="meta">Depuis octobre 2025, projet personnel</p>
+            <p>Du premier site sur une seule page à cette version&nbsp;: hébergement, déploiement automatique, en-têtes de sécurité et masquage des données sensibles.</p>
+            <ul class="tags"><li>GitHub</li><li>Netlify</li><li>HTTP</li><li>HTML et CSS</li></ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="autres">
+  <div class="wrap grid-2">
+    <div class="prose">
+      <h2 id="autres">Mon stage</h2>
+      <p>Les réalisations de mon stage au service informatique de Provence Métropole Logement ont leur propre fiche, dans la rubrique Expériences.</p>
+      <p><a href="experiences/stage-provence-metropole-logement.html">Voir la fiche du stage</a></p>
+    </div>
+    <div class="prose">
+      <h2>Tous mes autres travaux</h2>
+      <p>Voici mes autres comptes rendus, classés par thème&nbsp;: systèmes et réseaux, cybersécurité, matériel, documentation et développement.</p>
+      <p><a href="documents.html">Voir tous les comptes rendus</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="outils.html">Outils</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="experiences.html">Expériences</a></li>
+          <li><a href="reseaux.html">Réseaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bilan.html">Bilan</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

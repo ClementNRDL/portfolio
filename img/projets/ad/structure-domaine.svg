@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="ad-t ad-d">
+  <title id="ad-t">Organisation du domaine altea.local</title>
+  <desc id="ad-d">Le domaine altea.local contient trois unités d'organisation : RH, IT et Commerce. Chacune contient un utilisateur et un groupe. Une stratégie de domaine impose les règles de mot de passe et de verrouillage. Le service Commerce reçoit en plus le lecteur réseau Z:.</desc>
+  <rect width="800" height="330" fill="#1c2229"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="290" y="24" width="220" height="62" rx="6" fill="#232b34" stroke="#4ade9a"/>
+    <text x="400" y="50" font-size="13" fill="#a3adb8" text-anchor="middle">Domaine</text>
+    <text x="400" y="72" font-size="17" font-weight="600" fill="#e7ebef" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace">altea.local</text>
+
+    <rect x="540" y="24" width="236" height="62" rx="6" fill="#15191e" stroke="#f2b84b" stroke-dasharray="5 4"/>
+    <text x="556" y="49" font-size="13" font-weight="600" fill="#f2b84b">GPO au niveau du domaine</text>
+    <text x="556" y="70" font-size="12.5" fill="#a3adb8">mots de passe, verrouillage</text>
+    <line x1="510" y1="55" x2="540" y2="55" stroke="#f2b84b" stroke-dasharray="4 4"/>
+
+    <line x1="400" y1="86" x2="400" y2="120" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="140" y1="120" x2="660" y2="120" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="140" y1="120" x2="140" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="400" y1="120" x2="400" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="660" y1="120" x2="660" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+
+    <g>
+      <rect x="40" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="58" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="58" y="196" font-size="18" font-weight="600" fill="#e7ebef">RH</text>
+      <text x="58" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="58" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+    <g>
+      <rect x="300" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="318" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="318" y="196" font-size="18" font-weight="600" fill="#e7ebef">IT</text>
+      <text x="318" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="318" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+    <g>
+      <rect x="560" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="578" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="578" y="196" font-size="18" font-weight="600" fill="#e7ebef">Commerce</text>
+      <text x="578" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="578" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+
+    <rect x="560" y="270" width="200" height="40" rx="6" fill="#15191e" stroke="#f2b84b" stroke-dasharray="5 4"/>
+    <text x="660" y="295" font-size="13" fill="#f2b84b" text-anchor="middle">GPO : lecteur réseau Z:</text>
+    <line x1="660" y1="250" x2="660" y2="270" stroke="#f2b84b" stroke-dasharray="4 4"/>
+
+    <text x="40" y="296" font-size="12.5" fill="#a3adb8">Les groupes servent à donner les droits</text>
+    <text x="40" y="314" font-size="12.5" fill="#a3adb8">sur les dossiers partagés de chaque service.</text>
+  </g>
+</svg>

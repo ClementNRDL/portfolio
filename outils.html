@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Mes outils et environnements techniques | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Logiciels, systèmes et plateformes utilisés par Clément Casse en BTS SIO SISR et en stage, avec leur utilité, le contexte d'utilisation, le niveau de maîtrise et une réalisation concrète.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="outils.html" aria-current="page">Outils</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+        <li><a href="reseaux.html">Réseaux</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="bilan.html">Bilan</a></li>
+        <li><a href="veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <h1>Mes outils et environnements techniques</h1>
+  <p class="lede">Pour chaque outil&nbsp;: à quoi il sert, où je l'ai utilisé, mon niveau et ce que j'ai réellement fait avec. Chaque carte mène à la preuve.</p>
+</div>
+
+<section class="section tools-section" aria-labelledby="boite">
+  <div class="wrap">
+    <h2 id="boite" class="visually-hidden">Ma boîte à outils</h2>
+    <div class="tool-filters" role="group" aria-label="Filtrer les outils par domaine" hidden>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tous <span>21</span></button><button type="button" class="chip" data-filter="sys" aria-pressed="false">Systèmes et virtualisation</button><button type="button" class="chip" data-filter="net" aria-pressed="false">Réseau et services</button><button type="button" class="chip" data-filter="sec" aria-pressed="false">Sécurité</button><button type="button" class="chip" data-filter="web" aria-pressed="false">Web et publication</button><button type="button" class="chip" data-filter="sup" aria-pressed="false">Support et documentation</button>
+    </div>
+    <p class="tool-count" aria-live="polite"></p>
+    <ul class="tool-grid">
+      <li class="tool" data-dom="sys">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/windows.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Windows Server et ses consoles</h3><p class="tool-dom">Systèmes et virtualisation</p></div></div>
+        <p class="tool-use">Gestionnaire de serveur, Utilisateurs et ordinateurs Active Directory, Gestion des stratégies de groupe.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP, mai 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Création du domaine altea.local, des unités d'organisation et des GPO.</p>
+        <a class="tool-link" href="projets/active-directory.html">Voir la preuve<span class="visually-hidden"> pour Windows Server et ses consoles</span></a>
+      </li>
+      <li class="tool" data-dom="sys">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/virtualbox.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Oracle VirtualBox</h3><p class="tool-dom">Systèmes et virtualisation</p></div></div>
+        <p class="tool-use">Faire tourner plusieurs systèmes isolés sur un seul PC pour tester sans risque.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Presque tous les TP, stage</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Machines Windows, Windows Server et Ubuntu&nbsp;; réseaux NAT, interne et privé hôte selon le besoin.</p>
+        <a class="tool-link" href="projets/serveur-dhcp.html">Voir la preuve<span class="visually-hidden"> pour Oracle VirtualBox</span></a>
+      </li>
+      <li class="tool" data-dom="sys">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/ubuntu.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Ubuntu (terminal)</h3><p class="tool-dom">Systèmes et virtualisation</p></div></div>
+        <p class="tool-use">Système Linux pour héberger des services et servir de routeur.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Stage et TP de 2e année</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Installation de paquets, adresses IP fixes avec nmcli et Netplan, machine configurée en routeur entre deux réseaux.</p>
+        <a class="tool-link" href="projets/serveur-dns.html">Voir la preuve<span class="visually-hidden"> pour Ubuntu (terminal)</span></a>
+      </li>
+      <li class="tool" data-dom="sys">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/docker.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Docker et Docker Compose</h3><p class="tool-dom">Systèmes et virtualisation</p></div></div>
+        <p class="tool-use">Lancer une application et ses dépendances dans des conteneurs, à partir d'un seul fichier.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Stage, juin 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="1"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Débutant</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Déploiement des conteneurs de Scanopy en suivant sa documentation.</p>
+        <a class="tool-link" href="experiences/stage-provence-metropole-logement.html#scanopy">Voir la preuve<span class="visually-hidden"> pour Docker et Docker Compose</span></a>
+      </li>
+      <li class="tool" data-dom="sys">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/cmd.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Invite de commandes Windows</h3><p class="tool-dom">Systèmes et virtualisation</p></div></div>
+        <p class="tool-use">Administrer et diagnostiquer un poste sans interface graphique.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP de 1re année</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Copies avec robocopy, inventaire avec systeminfo et tasklist, lecteurs réseau avec net use.</p>
+        <a class="tool-link" href="documents.html#systemes">Voir la preuve<span class="visually-hidden"> pour Invite de commandes Windows</span></a>
+      </li>
+      <li class="tool" data-dom="net">
+        <div class="tool-top"><span class="tool-logo is-full" aria-hidden="true"><img src="img/outils/dhcp.webp" alt="" width="40" height="40" loading="lazy"></span><div><h3>isc-dhcp-server</h3><p class="tool-dom">Réseau et services</p></div></div>
+        <p class="tool-use">Distribuer automatiquement les adresses IP d'un réseau.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP, septembre 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Étendue 192.168.50.10 à .50, tests avec plusieurs clients, panne du service et renouvellement des baux.</p>
+        <a class="tool-link" href="projets/serveur-dhcp.html">Voir la preuve<span class="visually-hidden"> pour isc-dhcp-server</span></a>
+      </li>
+      <li class="tool" data-dom="net">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/bind9.webp" alt="" width="40" height="40" loading="lazy"></span><div><h3>BIND9</h3><p class="tool-dom">Réseau et services</p></div></div>
+        <p class="tool-use">Serveur DNS&nbsp;: traduire les noms en adresses IP, et vérifier les réponses.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP, octobre 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Zone directe et inverse, délégation d'une sous-zone vers un second serveur, tests avec dig.</p>
+        <a class="tool-link" href="projets/serveur-dns.html">Voir la preuve<span class="visually-hidden"> pour BIND9</span></a>
+      </li>
+      <li class="tool" data-dom="net">
+        <div class="tool-top"><span class="tool-logo is-full" aria-hidden="true"><img src="img/projets/stage/une-scanopy.webp" alt="" width="40" height="40" loading="lazy"></span><div><h3>Scanopy</h3><p class="tool-dom">Réseau et services</p></div></div>
+        <p class="tool-use">Logiciel libre qui découvre les machines et services d'un réseau et en dessine la carte.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Stage, juin 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Installation, scans et cartographie d'un réseau à deux sous-réseaux.</p>
+        <a class="tool-link" href="experiences/stage-provence-metropole-logement.html#scanopy">Voir la preuve<span class="visually-hidden"> pour Scanopy</span></a>
+      </li>
+      <li class="tool" data-dom="net">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/advanced-ip-scanner.webp" alt="" width="40" height="40" loading="lazy"></span><div><h3>Advanced IP Scanner</h3><p class="tool-dom">Réseau et services</p></div></div>
+        <p class="tool-use">Lister les appareils présents sur une plage d'adresses IP.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP serveur NAS, octobre 2025</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Repérage du serveur SRVNAS sur le réseau de la salle.</p>
+        <a class="tool-link" href="projets/serveur-nas.html">Voir la preuve<span class="visually-hidden"> pour Advanced IP Scanner</span></a>
+      </li>
+      <li class="tool" data-dom="sec">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/thunderbird.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Thunderbird</h3><p class="tool-dom">Sécurité</p></div></div>
+        <p class="tool-use">Chiffrer et signer des courriels de bout en bout.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TD cybersécurité, janvier 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Génération d'une paire de clés, échange des clés publiques, envoi d'un courriel chiffré.</p>
+        <a class="tool-link" href="projets/chiffrement-openpgp.html">Voir la preuve<span class="visually-hidden"> pour Thunderbird</span></a>
+      </li>
+      <li class="tool" data-dom="sec">
+        <div class="tool-top"><span class="tool-logo is-wide" aria-hidden="true"><img src="img/outils/pia.webp" alt="" width="143" height="80" loading="lazy"></span><div><h3>Outil PIA de la CNIL</h3><p class="tool-dom">Sécurité</p></div></div>
+        <p class="tool-use">Mener une analyse d'impact sur la protection des données (RGPD).</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP cybersécurité, 1re année</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Évaluation de la gravité et de la vraisemblance des risques, mesures proposées.</p>
+        <a class="tool-link" href="documents.html#cyber">Voir la preuve<span class="visually-hidden"> pour Outil PIA de la CNIL</span></a>
+      </li>
+      <li class="tool" data-dom="web">
+        <div class="tool-top"><span class="tool-logo is-duo" aria-hidden="true"><img src="img/outils/apache.svg" alt="" width="40" height="40" loading="lazy"><img src="img/outils/mariadb.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Apache et MariaDB</h3><p class="tool-dom">Web et publication</p></div></div>
+        <p class="tool-use">Serveur web et base de données qui font tourner une application web.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP, novembre 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Socle d'OCS Inventory et de GLPI&nbsp;: services, base dédiée et utilisateur aux droits limités.</p>
+        <a class="tool-link" href="projets/inventaire-ocs-glpi.html">Voir la preuve<span class="visually-hidden"> pour Apache et MariaDB</span></a>
+      </li>
+      <li class="tool" data-dom="web">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/vscode.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Visual Studio Code</h3><p class="tool-dom">Web et publication</p></div></div>
+        <p class="tool-use">Éditer du code HTML, CSS et JavaScript.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Ateliers web, portfolio</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Écriture de ce portfolio.</p>
+        <a class="tool-link" href="projets/mise-en-ligne-portfolio.html">Voir la preuve<span class="visually-hidden"> pour Visual Studio Code</span></a>
+      </li>
+      <li class="tool" data-dom="web">
+        <div class="tool-top"><span class="tool-logo is-duo" aria-hidden="true"><img src="img/outils/github.svg" alt="" width="40" height="40" loading="lazy"><img src="img/outils/netlify.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>GitHub</h3><p class="tool-dom">Web et publication</p></div></div>
+        <p class="tool-use">Héberger le code, garder l'historique, publier le site à chaque modification.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Portfolio, depuis octobre 2025</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Dépôt ClementNRDL/myportfolio, déploiement continu, en-têtes de sécurité HTTP.</p>
+        <a class="tool-link" href="projets/mise-en-ligne-portfolio.html">Voir la preuve<span class="visually-hidden"> pour GitHub</span></a>
+      </li>
+      <li class="tool" data-dom="web">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/wordpress.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>WordPress</h3><p class="tool-dom">Web et publication</p></div></div>
+        <p class="tool-use">Construire un site sans coder, avec des pages, un catalogue et un formulaire.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Projet Expobox, mai 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="1"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Débutant</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Site vitrine et catalogue Expobox.</p>
+        <a class="tool-link" href="projets/expobox-wordpress.html">Voir la preuve<span class="visually-hidden"> pour WordPress</span></a>
+      </li>
+      <li class="tool" data-dom="web">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/phpmyadmin.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>phpMyAdmin</h3><p class="tool-dom">Web et publication</p></div></div>
+        <p class="tool-use">Consulter et gérer une base de données MySQL depuis le navigateur.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Projet Expobox, mai 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="1"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Débutant</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Lecture des tables de la base du site Expobox&nbsp;: cœur de WordPress, WooCommerce et formulaires.</p>
+        <a class="tool-link" href="projets/expobox-wordpress.html#preuves">Voir la preuve<span class="visually-hidden"> pour phpMyAdmin</span></a>
+      </li>
+      <li class="tool" data-dom="sup">
+        <div class="tool-top"><span class="tool-logo is-duo" aria-hidden="true"><img src="img/projets/ocs/une-ocs.webp" alt="" width="40" height="40" loading="lazy"><img src="img/outils/glpi.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>OCS Inventory</h3><p class="tool-dom">Support et documentation</p></div></div>
+        <p class="tool-use">Inventorier automatiquement le parc et le gérer (matériel, tickets).</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP, novembre 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Serveur OCS, agents sur un poste Windows et un poste Ubuntu, installation de GLPI.</p>
+        <a class="tool-link" href="projets/inventaire-ocs-glpi.html">Voir la preuve<span class="visually-hidden"> pour OCS Inventory</span></a>
+      </li>
+      <li class="tool" data-dom="sup">
+        <div class="tool-top"><span class="tool-logo is-full is-banner" aria-hidden="true"><img src="img/outils/glpi-tickets.webp" alt="" width="240" height="105" loading="lazy"></span><div><h3>GLPI</h3><p class="tool-dom">Support et documentation</p></div></div>
+        <p class="tool-use">Recevoir, suivre et clôturer les demandes d'assistance des utilisateurs.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Stage, juin 2026</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Prise en charge et résolution de tickets.</p>
+        <a class="tool-link" href="experiences/stage-provence-metropole-logement.html#support">Voir la preuve<span class="visually-hidden"> pour GLPI</span></a>
+      </li>
+      <li class="tool" data-dom="sup">
+        <div class="tool-top"><span class="tool-logo" aria-hidden="true"><img src="img/outils/sharex.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>ShareX</h3><p class="tool-dom">Support et documentation</p></div></div>
+        <p class="tool-use">Capturer, annoter et classer des captures d'écran pour la documentation.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP documentation, 1re année</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Comparatif de cinq logiciels de capture&nbsp;; captures annotées dans tous mes comptes rendus.</p>
+        <a class="tool-link" href="documents.html#documentation">Voir la preuve<span class="visually-hidden"> pour ShareX</span></a>
+      </li>
+      <li class="tool" data-dom="sup">
+        <div class="tool-top"><span class="tool-logo is-full" aria-hidden="true"><img src="img/outils/aida64.webp" alt="" width="40" height="40" loading="lazy"></span><div><h3>AIDA64</h3><p class="tool-dom">Support et documentation</p></div></div>
+        <p class="tool-use">Identifier les composants d'un PC, surveiller températures et tensions.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>TP diagnostic, 1re année</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="3"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Bon</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Comparatif de cinq logiciels, tests et rapports de diagnostic.</p>
+        <a class="tool-link" href="documents.html#materiel">Voir la preuve<span class="visually-hidden"> pour AIDA64</span></a>
+      </li>
+      <li class="tool" data-dom="sup">
+        <div class="tool-top"><span class="tool-logo is-duo" aria-hidden="true"><img src="img/outils/feedly.svg" alt="" width="40" height="40" loading="lazy"><img src="img/outils/google.svg" alt="" width="40" height="40" loading="lazy"></span><div><h3>Feedly et Google Alerts</h3><p class="tool-dom">Support et documentation</p></div></div>
+        <p class="tool-use">Recevoir automatiquement les nouveaux articles de sources choisies.</p>
+        <dl class="tool-meta"><div><dt>Contexte</dt><dd>Veille technologique</dd></div><div><dt>Niveau</dt><dd><span class="level" data-level="2"><span class="level-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="level-text">Intermédiaire</span></span></dd></div></dl>
+        <p class="tool-done"><strong>Ce que j'ai fait&nbsp;:</strong> Trois flux RSS classés en deux dossiers, une alerte sur «&nbsp;IoT&nbsp;».</p>
+        <a class="tool-link" href="veille.html">Voir la preuve<span class="visually-hidden"> pour Feedly et Google Alerts</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="competences.html">Compétences</a></li>
+          <li><a href="outils.html">Outils</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="experiences.html">Expériences</a></li>
+          <li><a href="reseaux.html">Réseaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="bilan.html">Bilan</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

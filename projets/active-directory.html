@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Mise en place d'un domaine Active Directory | Clément Casse, BTS SIO SISR</title>
+<meta name="description" content="Fiche projet de Clément Casse : installation de Windows Server, rôles AD DS et DNS, domaine altea.local, unités d'organisation par service et stratégies de groupe de sécurité.">
+<meta name="author" content="Clément Casse">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="site-nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../profil.html">Profil</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../outils.html">Outils</a></li>
+        <li><a href="../projets.html" aria-current="page">Projets</a></li>
+        <li><a href="../experiences.html">Expériences</a></li>
+        <li><a href="../reseaux.html">Réseaux</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../bilan.html">Bilan</a></li>
+        <li><a href="../veille.html">Veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<div class="wrap page-head">
+  <p class="crumb"><a href="../projets.html">Projets</a> / Active Directory</p>
+  <h1>Mise en place d'un domaine Active Directory</h1>
+  <p class="lede">Un contrôleur de domaine sous Windows Server pour une entreprise de trois services&nbsp;: des comptes rangés par service et des règles de sécurité appliquées automatiquement.</p>
+  <dl class="facts">
+    <div><dt>Nom et date</dt><dd>Domaine Active Directory altea.local, mai 2026</dd></div>
+    <div><dt>Type</dt><dd>Projet de formation individuel, 1re année de BTS SIO</dd></div>
+    <div><dt>Environnement</dt><dd>Windows Server en machine virtuelle, rôles AD DS et DNS, stratégies de groupe</dd></div>
+    <div><dt>Ma contribution</dt><dd>Installation, configuration et tests du domaine</dd></div>
+  </dl>
+</div>
+
+<div class="wrap fiche-layout">
+  <aside class="toc">
+    <nav aria-label="Sommaire de la fiche">
+      <details open>
+        <summary>Sommaire de la fiche</summary>
+        <ol>
+          <li><a href="#contexte">Contexte et besoin</a></li>
+          <li><a href="#objectifs">Objectifs et contraintes</a></li>
+          <li><a href="#environnement">Environnement technique</a></li>
+          <li><a href="#travail">Travail réalisé</a></li>
+          <li><a href="#contribution">Contribution personnelle</a></li>
+          <li><a href="#difficultes">Difficultés et solutions</a></li>
+          <li><a href="#resultat">Résultat et tests</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#apports">Ce que ce projet m'a apporté</a></li>
+          <li><a href="#bilan">Bilan personnel</a></li>
+        </ol>
+      </details>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="fiche-section" id="contexte">
+      <h2>Contexte et besoin</h2>
+      <p>Le sujet met en scène une entreprise de trois services&nbsp;: ressources humaines (RH), informatique (IT) et commercial (Commerce). Sans annuaire centralisé, chaque compte devrait être créé et sécurisé poste par poste, sans garantie que les règles soient les mêmes partout.</p>
+      <p>Le besoin&nbsp;: centraliser les comptes des salariés sur un serveur, les ranger par service, et imposer les mêmes règles de sécurité à tous les postes sans intervenir sur chacun.</p>
+      <p><span class="todo">Si le sujet précisait d'autres éléments (nombre de salariés, demande du client), ajoute-les ici.</span></p>
+    </section>
+
+    <section class="fiche-section" id="objectifs">
+      <h2>Objectifs et contraintes</h2>
+      <ul>
+        <li>Installer les rôles AD DS (annuaire) et DNS, puis créer le domaine <code>altea.local</code>.</li>
+        <li>Créer une unité d'organisation, un utilisateur et un groupe pour chaque service.</li>
+        <li>Imposer une politique de mots de passe et de verrouillage à tout le domaine.</li>
+        <li>Connecter automatiquement le lecteur réseau du service Commerce et restreindre le panneau de configuration.</li>
+        <li>Contrainte&nbsp;: travailler en machine virtuelle, sans toucher au réseau de l'établissement. <span class="todo">autres contraintes ou durée du projet à compléter</span></li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="environnement">
+      <h2>Environnement technique</h2>
+      <ul>
+        <li>Windows Server <span class="todo">version à compléter (2019, 2022…)</span> en machine virtuelle</li>
+        <li>Rôles AD DS (services de domaine Active Directory) et DNS</li>
+        <li>Consoles&nbsp;: Gestionnaire de serveur, Utilisateurs et ordinateurs Active Directory, Gestion des stratégies de groupe</li>
+        <li>Poste client Windows membre du domaine pour les tests <span class="todo">à confirmer</span></li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="travail">
+      <h2>Travail réalisé</h2>
+      <ol class="steps">
+        <li><strong>Ajout des rôles AD DS et DNS</strong> depuis le Gestionnaire de serveur. Le DNS est indispensable&nbsp;: c'est lui qui permet aux postes de trouver le contrôleur de domaine.</li>
+        <li><strong>Promotion du serveur en contrôleur de domaine</strong> et création du domaine <code>altea.local</code>.</li>
+        <li><strong>Création des unités d'organisation</strong> RH, IT et Commerce, avec l'option qui les protège contre une suppression accidentelle.</li>
+        <li><strong>Création d'un utilisateur et d'un groupe par service.</strong> Les droits sur les dossiers partagés sont donnés aux groupes, pas aux personnes&nbsp;: quand un salarié change de service, il suffit de le changer de groupe.</li>
+        <li><strong>Création des stratégies de groupe (GPO)</strong>&nbsp;:
+          <ul>
+            <li>mots de passe de 12 caractères minimum, à changer tous les 90 jours&nbsp;;</li>
+            <li>compte verrouillé après 5 tentatives de connexion ratées&nbsp;;</li>
+            <li>session verrouillée après 10 minutes d'inactivité&nbsp;;</li>
+            <li>lecteur réseau <code>Z:</code> connecté automatiquement pour le service Commerce&nbsp;;</li>
+            <li>accès au panneau de configuration bloqué pour les utilisateurs.</li>
+          </ul>
+        </li>
+        <li><strong>Tests du bon fonctionnement</strong> des stratégies. <span class="todo">Précise comment&nbsp;: ouverture de session avec un compte du domaine, lecteur Z: présent, verrouillage après 5 erreurs, commande <code>gpresult /r</code>…</span></li>
+      </ol>
+      <figure class="diagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="ad-t ad-d">
+  <title id="ad-t">Organisation du domaine altea.local</title>
+  <desc id="ad-d">Le domaine altea.local contient trois unités d'organisation&nbsp;: RH, IT et Commerce. Chacune contient un utilisateur et un groupe. Une stratégie de domaine impose les règles de mot de passe et de verrouillage. Le service Commerce reçoit en plus le lecteur réseau Z:.</desc>
+  <rect width="800" height="330" fill="#1c2229"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="290" y="24" width="220" height="62" rx="6" fill="#232b34" stroke="#4ade9a"/>
+    <text x="400" y="50" font-size="13" fill="#a3adb8" text-anchor="middle">Domaine</text>
+    <text x="400" y="72" font-size="17" font-weight="600" fill="#e7ebef" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace">altea.local</text>
+
+    <rect x="540" y="24" width="236" height="62" rx="6" fill="#15191e" stroke="#f2b84b" stroke-dasharray="5 4"/>
+    <text x="556" y="49" font-size="13" font-weight="600" fill="#f2b84b">GPO au niveau du domaine</text>
+    <text x="556" y="70" font-size="12.5" fill="#a3adb8">mots de passe, verrouillage</text>
+    <line x1="510" y1="55" x2="540" y2="55" stroke="#f2b84b" stroke-dasharray="4 4"/>
+
+    <line x1="400" y1="86" x2="400" y2="120" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="140" y1="120" x2="660" y2="120" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="140" y1="120" x2="140" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="400" y1="120" x2="400" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+    <line x1="660" y1="120" x2="660" y2="146" stroke="#a3adb8" stroke-width="1.5"/>
+
+    <g>
+      <rect x="40" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="58" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="58" y="196" font-size="18" font-weight="600" fill="#e7ebef">RH</text>
+      <text x="58" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="58" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+    <g>
+      <rect x="300" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="318" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="318" y="196" font-size="18" font-weight="600" fill="#e7ebef">IT</text>
+      <text x="318" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="318" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+    <g>
+      <rect x="560" y="146" width="200" height="104" rx="6" fill="#232b34" stroke="#2f3842"/>
+      <text x="578" y="172" font-size="13" fill="#a3adb8">Unité d'organisation</text>
+      <text x="578" y="196" font-size="18" font-weight="600" fill="#e7ebef">Commerce</text>
+      <text x="578" y="220" font-size="13" fill="#a3adb8">1 utilisateur</text>
+      <text x="578" y="238" font-size="13" fill="#a3adb8">1 groupe</text>
+    </g>
+
+    <rect x="560" y="270" width="200" height="40" rx="6" fill="#15191e" stroke="#f2b84b" stroke-dasharray="5 4"/>
+    <text x="660" y="295" font-size="13" fill="#f2b84b" text-anchor="middle">GPO&nbsp;: lecteur réseau Z:</text>
+    <line x1="660" y1="250" x2="660" y2="270" stroke="#f2b84b" stroke-dasharray="4 4"/>
+
+    <text x="40" y="296" font-size="12.5" fill="#a3adb8">Les groupes servent à donner les droits</text>
+    <text x="40" y="314" font-size="12.5" fill="#a3adb8">sur les dossiers partagés de chaque service.</text>
+  </g>
+</svg>
+
+        <figcaption>Organisation du domaine telle que je l'ai construite. Schéma réalisé pour ce portfolio à partir de ma configuration.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="contribution">
+      <h2>Contribution personnelle</h2>
+      <p>J'ai réalisé l'installation du serveur, la création du domaine, des unités d'organisation, des comptes et des groupes, ainsi que la rédaction et les tests des stratégies de groupe.</p>
+    </section>
+
+    <section class="fiche-section" id="difficultes">
+      <h2>Difficultés et solutions</h2>
+      <div class="todo-block">
+        <p><strong>À compléter avec un vrai problème rencontré.</strong> Le jury attend une démarche&nbsp;: ce qui ne marchait pas, comment tu as cherché la cause, ce que tu as corrigé. Exemples de situations fréquentes sur ce type de projet, à n'utiliser que si elles te sont arrivées&nbsp;:</p>
+        <ul>
+          <li>le poste client ne trouvait pas le domaine (souvent un DNS mal renseigné sur le client)&nbsp;;</li>
+          <li>une GPO ne s'appliquait pas (liée à la mauvaise unité d'organisation, ou pas encore rafraîchie)&nbsp;;</li>
+          <li>le lecteur Z: n'apparaissait pas (chemin du partage ou droits du groupe).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fiche-section" id="resultat">
+      <h2>Résultat et tests</h2>
+      <ul>
+        <li>Le domaine <code>altea.local</code> est opérationnel, avec les rôles AD DS et DNS installés.</li>
+        <li>Les trois services ont chacun leur unité d'organisation, leur utilisateur et leur groupe.</li>
+        <li>Les stratégies de mot de passe, de verrouillage et de restriction sont appliquées à l'ensemble du domaine et ont été testées.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="preuves">
+      <h2>Preuves</h2>
+      <figure class="shot">
+        <a href="../img/projets/ad/gestionnaire-serveur.webp"><img src="../img/projets/ad/gestionnaire-serveur.webp" width="586" height="350" alt="Gestionnaire de serveur Windows Server&nbsp;: le menu de gauche affiche les rôles AD DS et DNS" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le tableau de bord du Gestionnaire de serveur, avec les rôles AD DS et DNS dans le menu de gauche. <strong>Pourquoi c'est important&nbsp;:</strong> c'est la preuve que les deux rôles sont installés, première étape de tout le projet.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ad/unite-organisation.webp"><img src="../img/projets/ad/unite-organisation.webp" width="608" height="428" alt="Fenêtre «&nbsp;Nouvel objet, Unité d'organisation&nbsp;»&nbsp;: création de l'unité RH dans altea.local, case de protection contre la suppression cochée" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la création de l'unité d'organisation RH dans le domaine altea.local. <strong>Pourquoi c'est important&nbsp;:</strong> la case «&nbsp;Protéger le conteneur contre une suppression accidentelle&nbsp;» est cochée&nbsp;; supprimer une unité par erreur ferait disparaître tous les comptes qu'elle contient.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../img/projets/ad/gpo.webp"><img src="../img/projets/ad/gpo.webp" width="510" height="363" alt="Éditeur de gestion des stratégies de groupe&nbsp;: stratégies de comptes, de mot de passe et de verrouillage" loading="lazy"></a>
+        <figcaption><strong>Ce que montre la capture&nbsp;:</strong> l'éditeur de stratégies de groupe, ouvert sur les stratégies de comptes (mot de passe, verrouillage, Kerberos). <strong>Pourquoi c'est important&nbsp;:</strong> c'est ici que j'ai fixé les 12 caractères minimum et le verrouillage après 5 essais, appliqués ensuite à tous les comptes du domaine.</figcaption>
+      </figure>
+    </section>
+
+    <section class="fiche-section" id="apports">
+      <h2>Ce que ce projet m'a apporté</h2>
+      <h3>Apports techniques</h3>
+      <ul>
+        <li>Installer, configurer et administrer Windows Server et ses rôles.</li>
+        <li>Comprendre le lien entre Active Directory et DNS.</li>
+        <li>Gérer les identités et les droits&nbsp;: unités d'organisation, utilisateurs, groupes.</li>
+        <li>Sécuriser un parc par les stratégies de groupe.</li>
+      </ul>
+      <h3>Apports personnels et professionnels</h3>
+      <ul>
+        <li>Rigueur&nbsp;: un nommage cohérent et des protections contre les erreurs de manipulation.</li>
+        <li>Respect d'un cahier des charges&nbsp;: chaque règle demandée a été appliquée puis vérifiée.</li>
+        <li>Capacité à expliquer mon travail, grâce au compte rendu et à cette fiche.</li>
+      </ul>
+    </section>
+
+    <section class="fiche-section" id="bilan">
+      <h2>Bilan personnel</h2>
+      <dl class="facts">
+        <div><dt>Je sais désormais</dt><dd>installer un contrôleur de domaine, organiser l'annuaire par service et appliquer des règles de sécurité à tous les postes depuis un seul endroit.</dd></div>
+        <div><dt>Il me reste à améliorer</dt><dd>l'automatisation&nbsp;: créer les comptes en masse avec un script PowerShell plutôt qu'à la main, et vérifier plus finement l'application des GPO.</dd></div>
+        <div><dt>Je réutiliserai cet acquis</dt><dd>dans toute entreprise équipée de Windows&nbsp;: la gestion des comptes, des groupes et des GPO fait partie du quotidien d'un technicien systèmes et réseaux.</dd></div>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap pager" aria-label="Autres projets">
+  <a href="../projets/inventaire-ocs-glpi.html"><span>Projet précédent</span>Inventaire avec OCS et GLPI</a>
+  <a class="next" href="../projets/serveur-nas.html"><span>Projet suivant</span>Serveur NAS et partage réseau</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Clément Casse</h2>
+        <p>Étudiant en BTS SIO option SISR à Marseille. Réseaux, administration Windows Server et cybersécurité.</p>
+        <ul>
+          <li><a href="mailto:clementcasse.pro@gmail.com">clementcasse.pro@gmail.com</a></li>
+          <li><a href="https://github.com/ClementNRDL">GitHub : ClementNRDL</a></li>
+          <li><a href="../reseaux.html">LinkedIn et autres réseaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Plan du site</h2>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../profil.html">Profil</a></li>
+          <li><a href="../competences.html">Compétences</a></li>
+          <li><a href="../outils.html">Outils</a></li>
+          <li><a href="../projets.html">Projets</a></li>
+          <li><a href="../experiences.html">Expériences</a></li>
+          <li><a href="../reseaux.html">Réseaux</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../bilan.html">Bilan</a></li>
+          <li><a href="../veille.html">Veille</a></li>
+          <li><a href="../documents.html">Tous mes comptes rendus</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

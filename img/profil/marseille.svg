@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5fa8"/>
+      <stop offset=".55" stop-color="#f0a35e"/>
+      <stop offset="1" stop-color="#f7c873"/>
+    </linearGradient>
+    <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6fb2"/>
+      <stop offset="1" stop-color="#0d3f6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="120" fill="url(#ciel)"/>
+  <circle cx="122" cy="64" r="13" fill="#ffe3a3" opacity=".9"/>
+  <!-- colline de Notre-Dame de la Garde -->
+  <path d="M0 92 C 22 70, 38 60, 58 58 C 76 57, 92 70, 112 84 L 112 96 L 0 96 Z" fill="#6b4a3a"/>
+  <path d="M0 96 C 30 86, 70 84, 160 90 L 160 96 Z" fill="#8a5e46"/>
+  <!-- basilique : nef, clocher et statue -->
+  <g fill="#f3e7d3">
+    <rect x="44" y="48" width="26" height="11" rx="1"/>
+    <path d="M44 48 L57 41 L70 48 Z"/>
+    <rect x="53" y="28" width="8" height="21"/>
+    <rect x="51.5" y="26" width="11" height="3"/>
+    <rect x="55.5" y="17" width="3" height="9"/>
+    <circle cx="57" cy="15.5" r="2.2" fill="#f2c94c"/>
+  </g>
+  <g fill="#6b4a3a" opacity=".55">
+    <rect x="55.2" y="32" width="1.6" height="5" rx=".8"/>
+    <rect x="57.4" y="32" width="1.6" height="5" rx=".8"/>
+    <rect x="48" y="51" width="2" height="4" rx="1"/>
+    <rect x="64" y="51" width="2" height="4" rx="1"/>
+  </g>
+  <!-- mer et voilier -->
+  <rect y="94" width="160" height="26" fill="url(#mer)"/>
+  <path d="M10 102 h22 M48 108 h30 M96 101 h26 M120 112 h24" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+  <g transform="translate(128 76)">
+    <path d="M6 0 L6 20 L18 20 Z" fill="#ffffff"/>
+    <path d="M5 4 L5 20 L-2 20 Z" fill="#ffffff" opacity=".85"/>
+    <path d="M-4 21 L20 21 L16 26 L0 26 Z" fill="#c0392b"/>
+  </g>
+</svg>
