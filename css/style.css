@@ -1366,3 +1366,9 @@ main h1.is-typing::after {
 @keyframes sc-core { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
 @keyframes sc-tip { 0%, 100% { opacity: .75; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
 @keyframes sc-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+/* Fiche de stage : logo de l'entreprise à côté du titre */
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.stage-head h1 { margin-bottom: .35em; }
+.stage-logo { flex: none; width: 11rem; height: auto; padding: .9rem 1rem; background: #fff; border-radius: 12px; }
+@media (max-width: 40rem) { .stage-head { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; } .stage-logo { width: 8.5rem; } }

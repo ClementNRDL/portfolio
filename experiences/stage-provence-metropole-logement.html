@@ -38,13 +38,16 @@
 <main id="contenu">
 <div class="wrap page-head">
   <p class="crumb"><a href="../experiences.html">Expériences</a> / Stage de 1re année</p>
-  <h1>Stage de technicien informatique chez Provence Métropole Logement</h1>
+  <div class="stage-head">
+    <h1>Stage de technicien informatique chez Provence Métropole Logement</h1>
+    <img class="stage-logo" src="../img/projets/stage/logo-pml.webp" width="300" height="250" alt="Logo de Provence Métropole Logement, office public de l'habitat Métropole Aix-Marseille-Provence">
+  </div>
   <p class="lede">Mon stage de 5 semaines, du 25 mai au 26 juin 2026, au service informatique d'un bailleur social&nbsp;: du support aux utilisateurs au quotidien, et un projet de cartographie réseau mené sur un réseau de test.</p>
   <dl class="facts">
     <div><dt>Entreprise</dt><dd>Provence Métropole Logement, office public de l'habitat de la Métropole Aix-Marseille-Provence</dd></div>
     <div><dt>Service</dt><dd>Service informatique</dd></div>
     <div><dt>Période</dt><dd>Du 25 mai au 26 juin 2026, soit 5 semaines</dd></div>
-    <div><dt>Tuteur</dt><dd>Un technicien du service informatique (nom non publié, par confidentialité)</dd></div>
+    <div><dt>Tuteur</dt><dd>Un technicien du service informatique</dd></div>
     <div><dt>Missions</dt><dd><a href="#support">Support aux utilisateurs et maintenance du parc</a>&nbsp;; <a href="#scanopy">cartographie réseau avec Scanopy</a></dd></div>
   </dl>
 </div>
@@ -58,7 +61,6 @@
           <li><a href="#contexte">Contexte du stage</a></li>
           <li><a href="#support">Mission 1&nbsp;: support et maintenance</a></li>
           <li><a href="#scanopy">Mission 2&nbsp;: cartographie réseau</a></li>
-          <li><a href="#preuves">Preuves</a></li>
           <li><a href="#apports">Ce que ce stage m'a apporté</a></li>
           <li><a href="#bilan">Bilan personnel</a></li>
         </ol>
@@ -114,101 +116,122 @@
     <section class="fiche-section" id="scanopy">
       <h2>Mission 2&nbsp;: cartographie réseau avec Scanopy</h2>
       <dl class="facts">
-        <div><dt>Besoin</dt><dd>Découvrir automatiquement les équipements d'un réseau et visualiser leur organisation. Le service voulait cartographier son réseau.</dd></div>
-        <div><dt>Objectif</dt><dd>Vérifier, sur un réseau de test, que Scanopy découvre et cartographie les machines, y compris celles situées derrière un routeur.</dd></div>
-        <div><dt>Contraintes</dt><dd>Travailler sur un réseau de test en machines virtuelles, sans toucher au réseau de l'entreprise.</dd></div>
-        <div><dt>Outils</dt><dd>Ubuntu, Docker et Docker Compose, Scanopy, VirtualBox, machines Windows et Ubuntu, commande <code>ping</code></dd></div>
-        <div><dt>Mon rôle</dt><dd>Installation de l'outil, montage du réseau de test, scans et analyse du résultat.</dd></div>
+        <div><dt>Besoin</dt><dd>Le service voulait cartographier son réseau&nbsp;: découvrir automatiquement les équipements, leurs adresses IP, et visualiser leur organisation.</dd></div>
+        <div><dt>Objectif</dt><dd>Installer et configurer Scanopy sur un réseau de test, puis vérifier qu'il découvre aussi les machines situées derrière un routeur.</dd></div>
+        <div><dt>Contraintes</dt><dd>Travailler sur un labo isolé, sans toucher au réseau de l'entreprise.</dd></div>
+        <div><dt>Matériel</dt><dd>2 ordinateurs dédiés au labo, un switch, 2 câbles RJ45, une clé USB d'installation Ubuntu, et des machines virtuelles VirtualBox.</dd></div>
+        <div><dt>Outils</dt><dd>Ubuntu, Git, Docker et Docker Compose, Scanopy, VirtualBox, <code>ip</code>, <code>ping</code>, <code>sysctl</code></dd></div>
+        <div><dt>Mon rôle</dt><dd>Projet mené seul&nbsp;: installation, montage du labo, routage, scans, analyse et documentation.</dd></div>
       </dl>
-      <p>Scanopy est un logiciel libre que l'on installe sur son propre serveur. Il scanne les réseaux, identifie les machines et les services qu'elles proposent, repère les conteneurs Docker, puis dessine une carte interactive de l'infrastructure.</p>
-      <h3>Démarche suivie</h3>
-      <ol class="steps">
-        <li><strong>Préparation du serveur</strong>&nbsp;: installation d'Ubuntu, de Docker et de Docker Compose, puis récupération et lancement des conteneurs Scanopy. L'interface s'ouvre ensuite dans un navigateur.</li>
-        <li><strong>Montage du réseau de test</strong>&nbsp;: machines Windows et Ubuntu avec des adresses IP statiques, réparties dans deux sous-réseaux, <code>192.168.10.0/24</code> et <code>192.168.11.0/24</code>.</li>
-        <li><strong>Routage</strong>&nbsp;: une machine virtuelle Ubuntu, avec une interface dans chaque sous-réseau, est configurée en routeur pour que les deux réseaux communiquent.</li>
-        <li><strong>Tests de connectivité</strong>&nbsp;: <code>ping</code> entre les machines des deux sous-réseaux pour valider le routage avant de lancer les scans.</li>
-        <li><strong>Scans et cartographie</strong>&nbsp;: une première carte, puis la carte finale qui montre les deux sous-réseaux, les machines détectées, la passerelle et les composants Docker.</li>
-      </ol>
+      <p>Scanopy est un logiciel libre de cartographie réseau. Un <strong>démon</strong> scanne le réseau, un <strong>serveur</strong> enregistre les résultats dans une base PostgreSQL, et une interface web dessine la topologie&nbsp;: machines, adresses IP, services et conteneurs Docker.</p>
+
       <figure class="diagram">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="labo-t labo-d">
-  <title id="labo-t">Schéma de principe du labo de cartographie</title>
-  <desc id="labo-d">Dans VirtualBox, un réseau A en 192.168.10.0/24 contient un poste Windows et un serveur Ubuntu qui fait tourner Scanopy dans Docker. Une machine virtuelle Ubuntu, configurée en routeur, relie ce réseau au réseau B en 192.168.11.0/24, qui contient un poste Windows et un poste Ubuntu. Scanopy découvre les machines du réseau B à travers le routeur.</desc>
+  <title id="labo-t">Schéma du labo de cartographie</title>
+  <desc id="labo-d">Réseau A en 192.168.10.0/24 : PC1 sous Ubuntu, qui héberge Scanopy dans Docker, et PC2 sous Windows, reliés par un switch. Une machine virtuelle Ubuntu sert de routeur, avec l'adresse 192.168.10.254 côté réseau A et 192.168.11.254 côté réseau B. Le réseau B, en 192.168.11.0/24, est un réseau interne VirtualBox nommé reseau11, avec PC3 et PC4.</desc>
   <rect width="800" height="400" fill="#1c2229"/>
   <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
-    <!-- cadre VirtualBox -->
-    <rect x="16" y="16" width="768" height="368" rx="8" fill="none" stroke="#3a4550" stroke-dasharray="6 6"/>
-    <text x="32" y="42" font-size="14" fill="#a3adb8">Labo de test dans VirtualBox (adresses IP statiques)</text>
+    <rect x="40" y="40" width="250" height="320" rx="6" fill="#15191e" stroke="#2f3842"/>
+    <text x="58" y="68" font-size="16" font-weight="600" fill="#e7ebef">Réseau A, via le switch</text>
+    <text x="58" y="89" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.10.0/24</text>
+    <rect x="58" y="110" width="214" height="96" rx="5" fill="#232b34" stroke="#4ade9a"/>
+    <text x="74" y="136" font-size="15" font-weight="600" fill="#e7ebef">PC1 · Ubuntu</text>
+    <text x="74" y="157" font-size="13" fill="#a3adb8">Docker Compose</text>
+    <text x="74" y="177" font-size="13" fill="#4ade9a">Scanopy : démon, serveur,</text>
+    <text x="74" y="195" font-size="13" fill="#4ade9a">base PostgreSQL</text>
+    <rect x="58" y="224" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="74" y="249" font-size="15" font-weight="600" fill="#e7ebef">PC2 · Windows</text>
+    <text x="74" y="269" font-size="13" fill="#a3adb8">poste du labo</text>
+    <text x="58" y="330" font-size="12" fill="#a3adb8">2 PC physiques reliés en RJ45</text>
 
-    <!-- réseau A -->
-    <rect x="40" y="64" width="250" height="296" rx="6" fill="#15191e" stroke="#2f3842"/>
-    <text x="58" y="92" font-size="16" font-weight="600" fill="#e7ebef">Réseau A</text>
-    <text x="58" y="113" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.10.0/24</text>
+    <rect x="320" y="150" width="160" height="116" rx="6" fill="#232b34" stroke="#f2b84b"/>
+    <text x="400" y="178" font-size="15" font-weight="600" fill="#e7ebef" text-anchor="middle">Routeur Ubuntu</text>
+    <text x="400" y="197" font-size="12" fill="#a3adb8" text-anchor="middle">VM VirtualBox</text>
+    <text x="400" y="220" font-size="12" fill="#f2b84b" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace">.10.254 (enp0s3)</text>
+    <text x="400" y="238" font-size="12" fill="#f2b84b" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace">.11.254 (enp0s8)</text>
+    <text x="400" y="256" font-size="11" fill="#a3adb8" text-anchor="middle">ip_forward = 1</text>
 
-    <rect x="58" y="134" width="214" height="86" rx="5" fill="#232b34" stroke="#4ade9a"/>
-    <text x="74" y="160" font-size="15" font-weight="600" fill="#e7ebef">Serveur Ubuntu</text>
-    <text x="74" y="182" font-size="13" fill="#a3adb8">Docker + Docker Compose</text>
-    <text x="74" y="202" font-size="13" fill="#4ade9a">Scanopy (interface web)</text>
+    <rect x="510" y="40" width="250" height="320" rx="6" fill="#15191e" stroke="#2f3842"/>
+    <text x="528" y="68" font-size="16" font-weight="600" fill="#e7ebef">Réseau B, « reseau11 »</text>
+    <text x="528" y="89" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.11.0/24</text>
+    <rect x="528" y="110" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="544" y="135" font-size="15" font-weight="600" fill="#e7ebef">PC3 · VM Ubuntu</text>
+    <text x="544" y="155" font-size="13" fill="#a3adb8">passerelle .11.254</text>
+    <rect x="528" y="184" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
+    <text x="544" y="209" font-size="15" font-weight="600" fill="#e7ebef">PC4 · VM Ubuntu</text>
+    <text x="544" y="229" font-size="13" fill="#a3adb8">passerelle .11.254</text>
+    <text x="528" y="330" font-size="12" fill="#a3adb8">réseau interne VirtualBox</text>
 
-    <rect x="58" y="240" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
-    <text x="74" y="265" font-size="15" font-weight="600" fill="#e7ebef">Poste Windows</text>
-    <text x="74" y="285" font-size="13" fill="#a3adb8">client de test</text>
-
-    <!-- routeur -->
-    <rect x="320" y="160" width="160" height="96" rx="6" fill="#232b34" stroke="#f2b84b"/>
-    <text x="400" y="190" font-size="15" font-weight="600" fill="#e7ebef" text-anchor="middle">VM Ubuntu</text>
-    <text x="400" y="211" font-size="13" fill="#f2b84b" text-anchor="middle">routeur</text>
-    <text x="400" y="232" font-size="12" fill="#a3adb8" text-anchor="middle">une interface par réseau</text>
-
-    <!-- réseau B -->
-    <rect x="510" y="64" width="250" height="296" rx="6" fill="#15191e" stroke="#2f3842"/>
-    <text x="528" y="92" font-size="16" font-weight="600" fill="#e7ebef">Réseau B</text>
-    <text x="528" y="113" font-size="14" fill="#4ade9a" font-family="IBM Plex Mono, Consolas, monospace">192.168.11.0/24</text>
-
-    <rect x="528" y="134" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
-    <text x="544" y="159" font-size="15" font-weight="600" fill="#e7ebef">Poste Windows</text>
-    <text x="544" y="179" font-size="13" fill="#a3adb8">découvert par Scanopy</text>
-
-    <rect x="528" y="210" width="214" height="56" rx="5" fill="#232b34" stroke="#2f3842"/>
-    <text x="544" y="235" font-size="15" font-weight="600" fill="#e7ebef">Poste Ubuntu</text>
-    <text x="544" y="255" font-size="13" fill="#a3adb8">découvert par Scanopy</text>
-
-    <!-- liens -->
     <line x1="290" y1="208" x2="320" y2="208" stroke="#a3adb8" stroke-width="2"/>
     <line x1="480" y1="208" x2="510" y2="208" stroke="#a3adb8" stroke-width="2"/>
-
-    <!-- découverte à travers le routeur -->
-    <path d="M 272 150 C 360 100, 450 100, 528 150" fill="none" stroke="#4ade9a" stroke-width="1.5" stroke-dasharray="5 5"/>
-    <polygon points="528,150 516,147 522,139" fill="#4ade9a"/>
-    <text x="400" y="104" font-size="13" fill="#4ade9a" text-anchor="middle">scan et ping à travers le routeur</text>
-
+    <path d="M 272 126 C 360 70, 450 70, 528 126" fill="none" stroke="#4ade9a" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <polygon points="528,126 516,123 522,115" fill="#4ade9a"/>
+    <text x="400" y="78" font-size="13" fill="#4ade9a" text-anchor="middle">scan du réseau B à travers le routeur</text>
   </g>
 </svg>
-
-        <figcaption>Schéma de principe du réseau de test, réalisé pour ce portfolio.</figcaption>
+        <figcaption>Schéma du labo, réalisé pour ce portfolio à partir de ma documentation.</figcaption>
       </figure>
-      <h3>Résultat</h3>
-      <p>La carte finale représente les deux sous-réseaux, les équipements détectés, la passerelle et les conteneurs Docker. Le test démontre que Scanopy découvre aussi les équipements situés derrière un routeur, ce qui le rend utilisable sur un réseau découpé en plusieurs sous-réseaux.</p>
+
+      <h3>1. Installer Scanopy avec Docker</h3>
+      <p>Sur PC1, j'ai installé Ubuntu depuis une clé USB, appliqué les mises à jour (<code>sudo apt update</code>), puis installé Git, Docker et Docker Compose. J'ai récupéré Scanopy depuis son dépôt GitHub et lancé ses conteneurs avec <code>docker-compose up -d</code>. L'interface web répond ensuite sur <code>http://localhost:60072</code>.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-conteneurs.webp"><img src="../img/projets/stage/scanopy-conteneurs.webp" width="738" height="158" alt="Commande sudo docker ps : trois conteneurs actifs, le serveur Scanopy, la base postgres 17 et le démon Scanopy" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> <code>sudo docker ps</code> liste les trois conteneurs lancés&nbsp;: le serveur Scanopy, la base PostgreSQL et le démon. <strong>Pourquoi c'est important&nbsp;:</strong> chaque brique de l'application tourne bien, isolée du système dans son propre conteneur.</figcaption>
+        </figure>
+
+      <h3>2. Relier les deux PC et vérifier la communication</h3>
+      <p>J'ai attribué des adresses IP statiques aux deux PC dans le même sous-réseau, <code>192.168.10.0/24</code>&nbsp;: PC1 sous Ubuntu en ligne de commande, PC2 sous Windows dans les propriétés IPv4 de la carte réseau.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-ping-pc2.webp"><img src="../img/projets/stage/scanopy-ping-pc2.webp" width="619" height="181" alt="Ping de PC1 vers 192.168.10.2 : six réponses avec un TTL de 128" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> le <code>ping</code> de PC1 vers PC2 (<code>192.168.10.2</code>) reçoit toutes ses réponses. <strong>Pourquoi c'est important&nbsp;:</strong> les deux machines communiquent&nbsp;: on peut lancer un premier scan.</figcaption>
+        </figure>
+
+      <h3>3. Premier scan et première cartographie</h3>
+      <p>Depuis l'interface de Scanopy, j'ai lancé une découverte du réseau local. Le démon interroge le réseau en ARP et trouve toutes les machines du sous-réseau.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-premiere-carte.webp"><img src="../img/projets/stage/scanopy-premiere-carte.webp" width="649" height="722" alt="Première cartographie Scanopy : le LAN 192.168.10.0/24 avec PC2 et PC1, qui héberge le démon, Docker et le serveur Scanopy, puis le pont Docker avec les conteneurs" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la première carte générée&nbsp;: le LAN <code>192.168.10.0/24</code> avec PC2 et PC1, puis le réseau interne de Docker et ses conteneurs. <strong>Pourquoi c'est important&nbsp;:</strong> Scanopy découvre seul les machines, leurs adresses et leurs services, sans saisie manuelle.</figcaption>
+        </figure>
+
+      <h3>4. Créer un second sous-réseau derrière un routeur</h3>
+      <p>Pour tester un réseau découpé, j'ai créé dans VirtualBox une VM Ubuntu qui sert de routeur, avec deux cartes réseau&nbsp;: <code>enp0s3</code> sur le réseau principal (<code>192.168.10.254</code>) et <code>enp0s8</code> sur un réseau interne nommé <code>reseau11</code> (<code>192.168.11.254</code>). Comme Linux ne transfère pas les paquets entre deux réseaux par défaut, j'ai activé le routage avec <code>net.ipv4.ip_forward=1</code>. PC3 et PC4, deux VM placées sur <code>reseau11</code>, ont reçu une adresse en <code>192.168.11.0/24</code>.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-routeur-virtualbox.webp"><img src="../img/projets/stage/scanopy-routeur-virtualbox.webp" width="1050" height="616" alt="Paramètres réseau de la VM routeur dans VirtualBox : adaptateur 2 activé, attaché à Réseau interne, nom reseau11" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la deuxième carte réseau du routeur, branchée sur le réseau interne <code>reseau11</code>. <strong>Pourquoi c'est important&nbsp;:</strong> c'est ce qui crée le second sous-réseau, isolé du premier sauf en passant par le routeur.</figcaption>
+        </figure>
+
+      <h3>5. Configurer les passerelles et tester le routage</h3>
+      <p>Sur chaque PC, j'ai déclaré le routeur comme passerelle par défaut, pour que le trafic destiné à l'autre sous-réseau lui soit envoyé. J'ai ensuite testé les <code>ping</code> dans les deux sens.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-ping-routage.webp"><img src="../img/projets/stage/scanopy-ping-routage.webp" width="602" height="140" alt="Ping de PC3 vers 192.168.10.1 : réponses avec un TTL de 63" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> PC3, dans le réseau B, joint PC1 dans le réseau A. Le TTL est de 63 au lieu de 64. <strong>Pourquoi c'est important&nbsp;:</strong> le TTL qui baisse d'un cran prouve que les paquets passent bien par le routeur.</figcaption>
+        </figure>
+
+      <h3>6. Déclarer le second sous-réseau dans Scanopy</h3>
+      <p>Le démon ne découvre pas seul le réseau B&nbsp;: je l'ai déclaré dans l'onglet <em>Subnets</em>, puis ajouté dans les cibles (<em>Targets</em>) du scan.</p>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-sous-reseau.webp"><img src="../img/projets/stage/scanopy-sous-reseau.webp" width="898" height="580" alt="Fenêtre Create Subnet de Scanopy : nom reseau11, CIDR 192.168.11.0/24, type LAN" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> la création du sous-réseau <code>reseau11</code>, en <code>192.168.11.0/24</code>. <strong>Pourquoi c'est important&nbsp;:</strong> sans cette déclaration, le scan reste limité au réseau sur lequel tourne le démon.</figcaption>
+        </figure>
+
+      <h3>7. Topologie finale</h3>
+        <figure class="shot">
+          <a href="../img/projets/stage/scanopy-topologie-finale.webp"><img src="../img/projets/stage/scanopy-topologie-finale.webp" width="866" height="556" alt="Topologie finale Scanopy : le LAN 192.168.10.0/24 avec ses hôtes, sa passerelle et Scanopy, le réseau reseau11 192.168.11.0/24 avec un hôte et sa passerelle, et le pont Docker" loading="lazy"></a>
+          <figcaption><strong>Ce que montre la capture&nbsp;:</strong> les deux sous-réseaux sur la même carte&nbsp;: le LAN <code>192.168.10.0/24</code> avec sa passerelle et Scanopy, et <code>reseau11</code> en <code>192.168.11.0/24</code> avec ses hôtes et sa passerelle. <strong>Pourquoi c'est important&nbsp;:</strong> Scanopy a bien découvert des équipements situés derrière le routeur&nbsp;: c'était l'objectif du test.</figcaption>
+        </figure>
+
+
       <h3>Difficulté rencontrée et solution</h3>
       <dl class="facts">
-        <div><dt>Problème</dt><dd>Au premier scan, Scanopy ne voyait que les machines du réseau A&nbsp;: les postes du réseau B n'apparaissaient pas sur la carte.</dd></div>
-        <div><dt>Diagnostic</dt><dd>Depuis le serveur Scanopy, un <code>ping</code> vers le réseau B échouait, alors que le routeur, lui, joignait les deux réseaux. Avec <code>sysctl net.ipv4.ip_forward</code>, j'ai vu que le routage était désactivé sur la VM Ubuntu&nbsp;: elle recevait les paquets mais ne les transmettait pas. Il manquait aussi la passerelle par défaut sur les postes du réseau B.</dd></div>
-        <div><dt>Solution</dt><dd>Activation du routage sur la VM (<code>net.ipv4.ip_forward=1</code>, rendu permanent dans <code>/etc/sysctl.conf</code>), puis ajout de l'adresse du routeur comme passerelle sur les postes de chaque réseau.</dd></div>
-        <div><dt>Résultat</dt><dd>Les <code>ping</code> passent dans les deux sens, et le nouveau scan fait apparaître les machines des deux sous-réseaux sur la carte.</dd></div>
+        <div><dt>Problème</dt><dd>Même avec le routage fonctionnel, le scan ne trouvait pas les machines du réseau B.</dd></div>
+        <div><dt>Cause</dt><dd>Sur son propre réseau, le démon découvre les machines en ARP. Or l'ARP ne traverse pas un routeur&nbsp;: au-delà, Scanopy doit sonder les ports TCP, et il ne voit une machine que si elle a au moins un port ouvert.</dd></div>
+        <div><dt>Solution dans le labo</dt><dd>Déclaration du sous-réseau dans Scanopy, puis ouverture temporaire du port 80 sur les VM avec <code>python3 -m http.server 80</code>&nbsp;: les machines apparaissent alors sur la carte. Cette manipulation n'est pas sécurisée et ne doit pas être utilisée en entreprise.</dd></div>
+        <div><dt>Bonne pratique</dt><dd>Installer un démon dédié sur chaque sous-réseau&nbsp;: il scanne son réseau en ARP et retrouve toutes les machines, avec leurs adresses MAC. Scanopy génère la commande d'installation avec une clé d'API propre à chaque démon.</dd></div>
       </dl>
-    </section>
 
-    <section class="fiche-section" id="preuves">
-      <h2>Preuves</h2>
-      <figure class="shot">
-        <div class="shot-placeholder"><p><strong>Capture à ajouter&nbsp;:</strong> la première cartographie générée par Scanopy.<br>Fichier attendu&nbsp;: <code>img/projets/stage/scanopy-premiere-carte.webp</code></p></div>
-        <figcaption>Ta première version du site citait cette capture, mais le fichier n'a jamais été envoyé sur GitHub. Ajoute-la si ton tuteur l'autorise, en masquant tout nom ou adresse de l'entreprise.</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-placeholder"><p><strong>Capture à ajouter&nbsp;:</strong> la topologie finale avec les deux sous-réseaux.<br>Fichier attendu&nbsp;: <code>img/projets/stage/scanopy-topologie-finale.webp</code></p></div>
-        <figcaption>Même remarque. Ton ancien site pointait aussi vers une documentation complète du projet, <code>Scanopy.pdf</code>, absente du dépôt&nbsp;: ajoute-la dans <code>docs/stage/</code> si sa diffusion est autorisée.</figcaption>
-      </figure>
+      <h3>Résultat</h3>
+      <p>Scanopy est installé, fonctionnel et documenté. Le test montre qu'il cartographie un réseau découpé en plusieurs sous-réseaux, à condition de prévoir un démon par sous-réseau pour une découverte complète. J'ai rédigé une documentation pas à pas de 26 pages qui retrace toute l'installation.</p>
     </section>
-
 
     <section class="fiche-section" id="apports">
       <h2>Ce que ce stage m'a apporté</h2>
@@ -221,7 +244,7 @@
       </ul>
       <h3>Apports personnels et professionnels</h3>
       <ul>
-        <li>Communiquer avec des utilisateurs qui ne sont pas informaticiens.</li>
+        <li>Travailler en équipe au sein d'un service informatique et prioriser les demandes selon leur urgence.</li>
         <li>Respecter les procédures et la confidentialité d'une entreprise.</li>
         <li>Mener seul un petit projet technique, de l'installation au résultat.</li>
       </ul>
